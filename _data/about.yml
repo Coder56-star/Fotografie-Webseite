@@ -1,8 +1,12 @@
 ueberschrift: Hi! Ich bin Julian.
-text: |-
-  Ich bin nebenberuflicher Eventfotograf aus dem Bezirk Baden in Niederösterreich und fotografiere seit Anfang 2025. Unterwegs bin ich in ganz Österreich.
+text: >-
+  Ich bin nebenberuflicher Eventfotograf aus dem Bezirk Baden in
+  Niederösterreich und fotografiere seit Anfang 2025. Unterwegs bin ich in ganz
+  Österreich.
 fakten:
   - seit 2025
   - Fotografie
   - Bezirk Baden & ganz Österreich
-kunden: []
+kunden:
+  - SpätSchicht Techno
+  - Baumit Österreich
