@@ -1,0 +1,7 @@
+---
+title: Foto
+bereich: work
+---
+{%- assign items = site.projekte | where: "typ", "foto" | sort: "date" | reverse -%}
+{% include umschalter.html typ="foto" %}
+{% include projektliste.html items=items %}

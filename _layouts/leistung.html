@@ -1,0 +1,16 @@
+---
+layout: default
+bereich: leistungen
+---
+{%- assign slug = page.slug -%}
+{%- assign alle = site.projekte | sort: "date" | reverse -%}
+{%- assign items = "" | split: "" -%}
+{%- for p in alle -%}
+  {%- assign pslug = p.leistung | split: "/" | last | split: "." | first -%}
+  {%- if pslug == slug -%}{%- assign items = items | push: p -%}{%- endif -%}
+{%- endfor -%}
+<p class="zurueck"><a href="{{ '/leistungen/' | relative_url }}">← leistungen</a></p>
+<h1 class="titel">{{ page.title }}</h1>
+<p class="untertitel">{{ page.arten | join: " · " }}</p>
+{% include projektliste.html items=items %}
+<p class="mitte"><a class="knopf" href="{{ '/kontakt/' | relative_url }}?leistung={{ slug }}">Projekt anfragen</a></p>

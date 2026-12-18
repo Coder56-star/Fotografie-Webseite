@@ -1,0 +1,12 @@
+{%- assign s = site.data.settings -%}
+<footer class="fuss">
+  <a href="#top">↑ Back to Top</a>
+  <a href="{{ '/impressum/' | relative_url }}">Impressum</a>
+  <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a>
+  {%- if s.instagram != "" %}<a href="https://instagram.com/{{ s.instagram }}" rel="me">Instagram</a>{% endif %}
+  {%- if s.youtube != "" %}<a href="{{ s.youtube }}" rel="me">YouTube</a>{% endif %}
+  {%- if s.vimeo != "" %}<a href="{{ s.vimeo }}" rel="me">Vimeo</a>{% endif %}
+</footer>
+{%- if page.bereich != "kontakt" %}
+<a class="anfragen-knopf" href="{{ '/kontakt/' | relative_url }}">anfragen</a>
+{%- endif %}

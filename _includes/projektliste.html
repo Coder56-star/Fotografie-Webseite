@@ -1,0 +1,15 @@
+{%- comment -%} Erwartet include.items: bereits gefilterte und sortierte Projekte {%- endcomment -%}
+{%- if include.items.size == 0 %}
+<p class="leer">Hier kommen bald Projekte dazu.</p>
+{%- else %}
+<ol class="projekte">
+  {%- for p in include.items %}
+  <li class="projekt">
+    <a href="{{ p.url | relative_url }}">
+      <img src="{{ p.titelbild | relative_url }}" alt="{{ p.title | escape }}" width="1800" height="1000"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+      <h2 class="projekt__titel">{{ p.title }}</h2>
+    </a>
+  </li>
+  {%- endfor %}
+</ol>
+{%- endif %}

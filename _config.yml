@@ -1,0 +1,32 @@
+# Grundeinstellungen der Seite. Name, Kontakt usw. stehen in _data/settings.yml
+# (im Redaktionssystem unter "Einstellungen").
+lang: de
+permalink: pretty
+
+# Bei GitHub Pages ohne eigene Domain: baseurl: "/repo-name"
+# Mit eigener Domain (z. B. deinname.at): baseurl leer lassen.
+url: ""
+baseurl: ""
+
+collections:
+  projekte:
+    output: true
+    permalink: /projekte/:name/
+  leistungen:
+    output: true
+    permalink: /leistungen/:name/
+
+defaults:
+  - scope: { path: "", type: projekte }
+    values: { layout: projekt, bereich: work }
+  - scope: { path: "", type: leistungen }
+    values: { layout: leistung, bereich: leistungen }
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - .pages.yml
+  - Gemfile
+  - Gemfile.lock
+  - vendor

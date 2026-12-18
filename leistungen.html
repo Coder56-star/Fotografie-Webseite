@@ -1,0 +1,19 @@
+---
+title: Leistungen
+permalink: /leistungen/
+bereich: leistungen
+---
+{%- assign liste = site.leistungen | sort: "reihenfolge" -%}
+<h1 class="titel">Leistungen</h1>
+<ul class="kacheln">
+  {%- for l in liste %}
+  <li class="kachel">
+    <a href="{{ l.url | relative_url }}">
+      <img src="{{ l.titelbild | relative_url }}" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+      <h2 class="kachel__titel">{{ l.title }}</h2>
+      <p class="kachel__arten">{{ l.arten | join: " · " }}</p>
+      <p class="kachel__link">projekte ansehen →</p>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

@@ -1,0 +1,22 @@
+{%- assign s = site.data.settings -%}
+{%- assign bereich = page.bereich | default: "" -%}
+<header class="kopf">
+  <a class="marke" href="{{ '/' | relative_url }}">
+    {%- if s.portraet %}<img class="marke__bild" src="{{ s.portraet | relative_url }}" alt="" width="56" height="56">{% endif %}
+    <span class="marke__name">{{ s.name }}</span>
+  </a>
+  <nav class="nav" aria-label="Hauptmenü">
+    <a href="{{ '/' | relative_url }}"{% if bereich == "work" %} aria-current="page"{% endif %}>work</a>
+    <a href="{{ '/about/' | relative_url }}"{% if bereich == "about" %} aria-current="page"{% endif %}>about me</a>
+    <a class="nav__extra" href="{{ '/leistungen/' | relative_url }}"{% if bereich == "leistungen" %} aria-current="page"{% endif %}>leistungen</a>
+    <a class="nav__extra" href="{{ '/kontakt/' | relative_url }}"{% if bereich == "kontakt" %} aria-current="page"{% endif %}>contact me</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen">☰</button>
+  </nav>
+  <div class="menue" id="menue" hidden>
+    <a href="{{ '/' | relative_url }}">work</a>
+    <a href="{{ '/about/' | relative_url }}">about me</a>
+    <a href="{{ '/leistungen/' | relative_url }}">leistungen</a>
+    <a href="{{ '/kontakt/' | relative_url }}">contact me</a>
+    {%- if s.instagram != "" %}<a href="https://instagram.com/{{ s.instagram }}" rel="me">instagram</a>{% endif %}
+  </div>
+</header>

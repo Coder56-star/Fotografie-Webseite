@@ -1,0 +1,147 @@
+// Menü, Vollbild-Galerie, Video (erst nach Klick laden) und Anfrage-Formular
+(function () {
+  "use strict";
+
+  /* ---------- Menü am Handy ---------- */
+  var knopf = document.querySelector(".nav__menu");
+  var menue = document.getElementById("menue");
+  if (knopf && menue) {
+    knopf.addEventListener("click", function () {
+      var offen = menue.hidden;
+      menue.hidden = !offen;
+      knopf.setAttribute("aria-expanded", String(offen));
+      knopf.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen");
+      knopf.textContent = offen ? "✕" : "☰";
+    });
+  }
+
+  /* ---------- Vollbild-Galerie ---------- */
+  var galerie = document.querySelector("[data-galerie]");
+  if (galerie) {
+    var links = Array.prototype.slice.call(galerie.querySelectorAll("a"));
+    var box = document.createElement("dialog");
+    box.className = "lightbox";
+    box.setAttribute("aria-label", "Foto im Vollbild");
+    box.innerHTML =
+      '<img class="lightbox__bild" alt="">' +
+      '<button type="button" class="lightbox__zu" aria-label="Schließen">✕</button>' +
+      '<button type="button" class="lightbox__zurueck" aria-label="Vorheriges Foto">←</button>' +
+      '<button type="button" class="lightbox__weiter" aria-label="Nächstes Foto">→</button>' +
+      '<p class="lightbox__zaehler"></p>';
+    document.body.appendChild(box);
+    var bild = box.querySelector(".lightbox__bild");
+    var zaehler = box.querySelector(".lightbox__zaehler");
+    var aktuell = 0;
+
+    var zeige = function (i) {
+      aktuell = (i + links.length) % links.length;
+      var a = links[aktuell];
+      bild.src = a.href;
+      bild.alt = a.querySelector("img").alt;
+      zaehler.textContent = (aktuell + 1) + " / " + links.length;
+      // nächstes Bild schon vorladen
+      new Image().src = links[(aktuell + 1) % links.length].href;
+    };
+    var oeffne = function (i) {
+      zeige(i);
+      if (box.showModal) box.showModal(); else box.setAttribute("open", "");
+      document.body.style.overflow = "hidden";
+    };
+    var schliesse = function () {
+      if (box.close) box.close(); else box.removeAttribute("open");
+    };
+    box.addEventListener("close", function () {
+      document.body.style.overflow = "";
+      links[aktuell].focus();
+    });
+
+    links.forEach(function (a, i) {
+      a.addEventListener("click", function (e) { e.preventDefault(); oeffne(i); });
+    });
+    box.querySelector(".lightbox__zu").addEventListener("click", schliesse);
+    box.querySelector(".lightbox__zurueck").addEventListener("click", function () { zeige(aktuell - 1); });
+    box.querySelector(".lightbox__weiter").addEventListener("click", function () { zeige(aktuell + 1); });
+    box.addEventListener("click", function (e) { if (e.target === box) schliesse(); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") zeige(aktuell - 1);
+      if (e.key === "ArrowRight") zeige(aktuell + 1);
+    });
+
+    // Wischen
+    var startX = null, startY = null;
+    box.addEventListener("touchstart", function (e) {
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+    }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) zeige(aktuell + (dx < 0 ? 1 : -1));
+      else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) schliesse();
+      startX = null;
+    });
+    // Tippen auf das Bild: links zurück, rechts weiter
+    bild.addEventListener("click", function (e) {
+      var r = bild.getBoundingClientRect();
+      zeige(aktuell + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+    });
+  }
+
+  /* ---------- Video erst nach Klick laden (Datenschutz) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-video]"), function (el) {
+    var url = el.getAttribute("data-video");
+    var yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+    var vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    var src = yt ? "https://www.youtube-nocookie.com/embed/" + yt[1] + "?autoplay=1&rel=0"
+            : vm ? "https://player.vimeo.com/video/" + vm[1] + "?autoplay=1&dnt=1"
+            : null;
+    var start = el.querySelector(".video__start");
+    if (!src) { start.querySelector("span:last-of-type").textContent = "Video-Link fehlt"; return; }
+    start.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = src;
+      f.title = "Video";
+      f.allow = "autoplay; fullscreen; picture-in-picture";
+      f.allowFullscreen = true;
+      el.innerHTML = "";
+      el.appendChild(f);
+    });
+  });
+
+  /* ---------- Anfrage-Formular ---------- */
+  var form = document.querySelector("[data-formular]");
+  if (form) {
+    // ?leistung=events-festivals vorauswählen (von den Leistungs-Seiten)
+    var slug = new URLSearchParams(location.search).get("leistung");
+    if (slug) {
+      var opt = form.querySelector('option[data-slug="' + slug.replace(/[^\w-]/g, "") + '"]');
+      if (opt) opt.selected = true;
+    }
+
+    var status = form.querySelector(".formular__status");
+    var danke = document.querySelector(".danke");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.hasAttribute("data-ohne-id")) {
+        status.textContent = "Das Formular ist noch nicht verbunden. Bitte schreib mir direkt per E-Mail.";
+        return;
+      }
+      var senden = form.querySelector('button[type="submit"]');
+      senden.disabled = true;
+      status.textContent = "Wird gesendet …";
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        form.hidden = true;
+        danke.hidden = false;
+        danke.focus();
+      }).catch(function () {
+        senden.disabled = false;
+        status.textContent = "Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib mir direkt per E-Mail.";
+      });
+    });
+  }
+})();

@@ -1,0 +1,177 @@
+# Redaktionssystem: Pages CMS (https://app.pagescms.org)
+media:
+  input: images/uploads
+  output: /images/uploads
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: projekte
+    label: Projekte
+    type: collection
+    path: _projekte
+    filename: "{primary}.md"
+    icon: image
+    create:
+      label: Neues Projekt
+    view:
+      primary: title
+      fields: [title, typ, date]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titel
+        type: string
+        required: true
+        description: Mit Jahr, z. B. „Stadtfestival 2026“. Wird in Großbuchstaben angezeigt.
+      - name: date
+        label: Datum
+        type: date
+        required: true
+        description: Bestimmt die Reihenfolge, neueste Projekte stehen oben.
+      - name: typ
+        label: Typ
+        type: select
+        required: true
+        default: foto
+        options:
+          values:
+            - { value: foto, label: Foto }
+            - { value: video, label: Video }
+      - name: kunde
+        label: Kunde
+        type: string
+      - name: ort
+        label: Ort
+        type: string
+      - name: leistung
+        label: Leistung
+        type: reference
+        required: true
+        options:
+          collection: leistungen
+          label: "{title}"
+          search: title
+      - name: beschreibung
+        label: Beschreibung
+        type: text
+        description: Zwei, drei Sätze, was das Projekt war und für wen.
+      - name: titelbild
+        label: Titelbild
+        type: image
+        required: true
+        description: Querformat, ca. 2.000 px breit, für die Liste auf der Startseite.
+      - name: video
+        label: Video-Link
+        type: string
+        description: Nur bei Videoprojekten. Link von YouTube oder Vimeo einfügen.
+      - name: galerie
+        label: Best-of (10 bis 15 Fotos)
+        type: image
+        description: Stärkste Fotos zuerst. Reihenfolge per Ziehen. Fotos vorher auf ca. 2.000 px Breite verkleinern (300–500 KB).
+        options:
+          multiple:
+            max: 15
+          maxsize: 2MB
+          extensions: [jpg, jpeg, png, webp]
+      - name: published
+        label: Online
+        type: boolean
+        default: true
+        description: Ausschalten, um ein Projekt vorübergehend zu verstecken.
+
+  - name: leistungen
+    label: Leistungen
+    type: collection
+    path: _leistungen
+    filename: "{primary}.md"
+    icon: briefcase-01
+    view:
+      primary: title
+      fields: [title, reihenfolge]
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: arten
+        label: Foto, Video oder beides
+        type: select
+        options:
+          multiple: true
+          values: [foto, video]
+      - name: titelbild
+        label: Titelbild
+        type: image
+        description: Hochformat (4:5).
+      - name: reihenfolge
+        label: Reihenfolge
+        type: number
+        description: Kleinere Zahl steht weiter vorne.
+
+  - name: about
+    label: About me
+    type: file
+    path: _data/about.yml
+    icon: user
+    fields:
+      - name: ueberschrift
+        label: Überschrift
+        type: string
+      - name: text
+        label: Text
+        type: rich-text
+      - name: fakten
+        label: Kurz-Fakten
+        type: string
+        list: true
+        description: z. B. „seit 2018“, „Foto & Video“
+      - name: kunden
+        label: Kunden
+        type: string
+        list: true
+        description: Nur echte Kunden, die genannt werden dürfen.
+
+  - name: settings
+    label: Einstellungen
+    type: file
+    path: _data/settings.yml
+    icon: settings-02
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: portraet, label: Porträt, type: image }
+      - { name: stadt, label: Stadt, type: string }
+      - { name: seo_titel, label: "Google: Titel", type: string, description: "z. B. „Eventfotograf Linz“" }
+      - { name: seo_beschreibung, label: "Google: Beschreibung", type: text }
+      - { name: email, label: E-Mail, type: string }
+      - { name: telefon, label: Telefon, type: string }
+      - { name: instagram, label: Instagram-Name, type: string, description: "ohne @" }
+      - { name: youtube, label: YouTube-Link, type: string }
+      - { name: vimeo, label: Vimeo-Link, type: string }
+      - { name: antwortzeit, label: Antwortzeit, type: string }
+      - { name: formspree_id, label: Formspree-ID, type: string, description: "Die Zeichenfolge nach formspree.io/f/" }
+
+  - name: rechtliches
+    label: Impressum & Datenschutz
+    type: group
+    icon: legal-document-01
+    items:
+      - name: impressum
+        label: Impressum
+        type: file
+        path: impressum.md
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: body, label: Text, type: rich-text }
+      - name: datenschutz
+        label: Datenschutz
+        type: file
+        path: datenschutz.md
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: body, label: Text, type: rich-text }

@@ -1,0 +1,52 @@
+---
+layout: default
+bereich: work
+---
+{%- assign liste = site.projekte | where: "typ", page.typ | sort: "date" | reverse -%}
+{%- assign vorher = nil -%}{%- assign nachher = nil -%}
+{%- for p in liste -%}
+  {%- if p.url == page.url -%}
+    {%- assign i = forloop.index0 -%}
+    {%- if i > 0 -%}{%- assign j = i | minus: 1 -%}{%- assign vorher = liste[j] -%}{%- endif -%}
+    {%- assign k = i | plus: 1 -%}{%- assign nachher = liste[k] -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign lslug = page.leistung | split: "/" | last | split: "." | first -%}
+{%- assign leistung = site.leistungen | where: "slug", lslug | first -%}
+{%- if page.typ == "video" %}{% assign zurueck = '/video/' %}{% else %}{% assign zurueck = '/' %}{% endif -%}
+<article class="projektseite">
+  <p class="zurueck"><a href="{{ zurueck | relative_url }}">← work</a></p>
+  <h1 class="titel titel--links">{{ page.title }}</h1>
+  <dl class="eckdaten">
+    {%- if page.kunde %}<div><dt>Kunde</dt><dd>{{ page.kunde }}</dd></div>{% endif %}
+    {%- if page.ort %}<div><dt>Ort</dt><dd>{{ page.ort }}</dd></div>{% endif %}
+    <div><dt>Leistung</dt><dd>{% if leistung %}<a href="{{ leistung.url | relative_url }}">{{ leistung.title }}</a> · {% endif %}{% if page.typ == "video" %}Video{% else %}Foto{% endif %}</dd></div>
+  </dl>
+  {%- if page.beschreibung %}<p class="beschreibung">{{ page.beschreibung }}</p>{% endif %}
+
+  {%- if page.video and page.video != "" %}
+  <div class="video" data-video="{{ page.video | escape }}">
+    <img src="{{ page.titelbild | relative_url }}" alt="" loading="lazy">
+    <button type="button" class="video__start">
+      <span class="video__play" aria-hidden="true">▶</span>
+      <span>Video abspielen</span>
+      <small>Beim Abspielen werden Daten an YouTube bzw. Vimeo übertragen.</small>
+    </button>
+  </div>
+  {%- endif %}
+
+  {%- if page.galerie and page.galerie.size > 0 %}
+  <div class="galerie" data-galerie>
+    {%- for bild in page.galerie %}
+    <a href="{{ bild | relative_url }}" class="galerie__bild">
+      <img src="{{ bild | relative_url }}" alt="{{ page.title | escape }}, Foto {{ forloop.index }}" loading="lazy" decoding="async">
+    </a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  <nav class="blaettern" aria-label="Weitere Projekte">
+    {%- if vorher %}<a href="{{ vorher.url | relative_url }}">← {{ vorher.title }}</a>{% else %}<span></span>{% endif %}
+    {%- if nachher %}<a href="{{ nachher.url | relative_url }}">{{ nachher.title }} →</a>{% endif %}
+  </nav>
+</article>
