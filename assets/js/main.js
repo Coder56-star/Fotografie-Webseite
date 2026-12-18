@@ -131,6 +131,8 @@
         headers: { "Content-Type": "application/x-www-form-urlencoded" }
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
+        status.textContent = "";
+        form.reset();
         form.hidden = true;
         danke.hidden = false;
         danke.focus();
