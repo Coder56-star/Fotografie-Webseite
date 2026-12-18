@@ -1,6 +1,6 @@
 ---
-title: Hochzeiten
-arten: [foto]
-titelbild: /images/uploads/leistung-hochzeiten.jpg
+title: Sport-Fotografie
+arten:
+  - foto
 reihenfolge: 2
 ---
