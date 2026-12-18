@@ -1,5 +1,11 @@
+{%- comment -%} Der Umschalter erscheint erst, wenn es mindestens ein Videoprojekt gibt. {%- endcomment -%}
+{%- assign videos = site.projekte | where: "typ", "video" -%}
+{%- if videos.size > 0 %}
 <p class="umschalter">
   <a href="{{ '/' | relative_url }}"{% if include.typ == "foto" %} aria-current="page"{% endif %}>foto</a>
   <span aria-hidden="true">/</span>
   <a href="{{ '/video/' | relative_url }}"{% if include.typ == "video" %} aria-current="page"{% endif %}>video</a>
 </p>
+{%- else %}
+<div class="umschalter-abstand"></div>
+{%- endif %}

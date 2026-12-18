@@ -3,19 +3,14 @@ title: Impressum
 ---
 # Impressum
 
-**PLATZHALTER: bitte durch echte Angaben ersetzen und rechtlich prüfen lassen.**
-
 Informationen gemäß § 5 E-Commerce-Gesetz und Offenlegung gemäß § 25 Mediengesetz:
 
-Dein Name  
-Straße Nr.  
-PLZ Ort, Österreich
+Julian Luttenberger  
+Moosbrunner Straße 23B/1  
+2521 Trumau, Österreich
 
-E-Mail: office@deinname.at  
-Telefon: 0660 000 00 00
+E-Mail: luttenbergerjulian321@gmail.com
 
-Unternehmensgegenstand: Fotografie und Videografie  
-Mitglied der WKO, Gewerbe: Berufsfotograf (falls zutreffend)  
-UID-Nummer: (falls vorhanden)
+Tätigkeit: Eventfotografie
 
-Alle Fotos und Videos auf dieser Seite sind urheberrechtlich geschützt.
+Alle Fotos auf dieser Seite sind urheberrechtlich geschützt und dürfen nicht ohne Zustimmung verwendet werden.

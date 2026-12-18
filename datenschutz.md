@@ -3,11 +3,9 @@ title: Datenschutz
 ---
 # Datenschutzerklärung
 
-**PLATZHALTER: Vorlage, bitte prüfen und mit echten Angaben ergänzen.**
-
 ## Verantwortlicher
 
-Dein Name, Straße Nr., PLZ Ort, office@deinname.at
+Julian Luttenberger, Moosbrunner Straße 23B/1, 2521 Trumau, luttenbergerjulian321@gmail.com
 
 ## Hosting
 

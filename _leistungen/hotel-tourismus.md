@@ -1,6 +1,6 @@
 ---
 title: Hotel & Tourismus
-arten: [foto, video]
+arten: [foto]
 titelbild: /images/uploads/leistung-hotel-tourismus.jpg
 reihenfolge: 4
 ---

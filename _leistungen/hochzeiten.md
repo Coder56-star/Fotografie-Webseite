@@ -1,6 +1,6 @@
 ---
 title: Hochzeiten
-arten: [foto, video]
+arten: [foto]
 titelbild: /images/uploads/leistung-hochzeiten.jpg
 reihenfolge: 2
 ---
