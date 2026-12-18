@@ -154,7 +154,6 @@ content:
       - { name: youtube, label: YouTube-Link, type: string }
       - { name: vimeo, label: Vimeo-Link, type: string }
       - { name: antwortzeit, label: Antwortzeit, type: string }
-      - { name: formspree_id, label: Formspree-ID, type: string, description: "Die Zeichenfolge nach formspree.io/f/" }
 
   - name: rechtliches
     label: Impressum & Datenschutz

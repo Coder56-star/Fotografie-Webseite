@@ -122,17 +122,13 @@
     var danke = document.querySelector(".danke");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (form.hasAttribute("data-ohne-id")) {
-        status.textContent = "Das Formular ist noch nicht verbunden. Bitte schreib mir direkt per E-Mail.";
-        return;
-      }
       var senden = form.querySelector('button[type="submit"]');
       senden.disabled = true;
       status.textContent = "Wird gesendet …";
-      fetch(form.action, {
+      fetch(form.getAttribute("action"), {
         method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
+        body: new URLSearchParams(new FormData(form)).toString(),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" }
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         form.hidden = true;

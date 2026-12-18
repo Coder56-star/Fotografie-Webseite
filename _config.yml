@@ -3,8 +3,7 @@
 lang: de
 permalink: pretty
 
-# Bei GitHub Pages ohne eigene Domain: baseurl: "/repo-name"
-# Mit eigener Domain (z. B. deinname.at): baseurl leer lassen.
+# Gehostet bei Netlify: baseurl bleibt leer. Nach dem Verbinden der Domain url setzen.
 url: ""
 baseurl: ""
 
@@ -29,4 +28,6 @@ exclude:
   - .pages.yml
   - Gemfile
   - Gemfile.lock
+  - netlify.toml
+  - .ruby-version
   - vendor

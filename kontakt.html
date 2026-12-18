@@ -8,9 +8,9 @@ bereich: kontakt
 <div class="kontakt">
   <section class="kontakt__formular">
     <h1 class="titel titel--links">Lass uns über dein Projekt reden.</h1>
-    <form class="formular" action="https://formspree.io/f/{{ s.formspree_id }}" method="POST" data-formular{% if s.formspree_id == "" %} data-ohne-id{% endif %}>
-      <input type="hidden" name="_subject" value="Neue Anfrage über die Webseite">
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="unsichtbar" aria-hidden="true">
+    <form class="formular" name="anfrage" action="{{ '/kontakt/danke/' | relative_url }}" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-formular>
+      <input type="hidden" name="form-name" value="anfrage">
+      <input type="text" name="bot-field" tabindex="-1" autocomplete="off" class="unsichtbar" aria-hidden="true">
       <div class="feld"><label for="f-name">Name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div class="feld"><label for="f-firma">Firma (optional)</label><input id="f-firma" name="firma" autocomplete="organization"></div>
       <div class="feld"><label for="f-mail">E-Mail *</label><input id="f-mail" name="email" type="email" required autocomplete="email"></div>

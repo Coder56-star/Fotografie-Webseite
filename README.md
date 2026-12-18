@@ -1,7 +1,7 @@
 # Fotografen-Webseite
 
 Statische Portfolio-Seite nach dem Kundenkonzept (Dunkelblau/Off-White, Archivo).
-Gebaut mit Jekyll, das GitHub Pages von selbst ausführt: kein Build-Schritt, keine Datenbank.
+Gebaut mit Jekyll, gehostet bei Netlify (baut bei jedem Speichern automatisch neu). Keine Datenbank.
 
 ## Aufbau
 
@@ -9,7 +9,7 @@ Gebaut mit Jekyll, das GitHub Pages von selbst ausführt: kein Build-Schritt, ke
 | --- | --- |
 | `_projekte/*.md` | ein Projekt pro Datei (Titel, Datum, Typ foto/video, Kunde, Ort, Leistung, Beschreibung, Titelbild, Video-Link, Best-of) |
 | `_leistungen/*.md` | Leistungs-Kacheln; jede bekommt eine Seite mit den passenden Projekten |
-| `_data/settings.yml` | Name, Porträt, Kontakt, Instagram, Formspree-ID, Google-Titel |
+| `_data/settings.yml` | Name, Porträt, Kontakt, Instagram, Google-Titel |
 | `_data/about.yml` | Text für about me, Kurz-Fakten, Kundenliste |
 | `impressum.md`, `datenschutz.md` | Rechtstexte (Platzhalter, müssen ersetzt werden) |
 | `images/uploads/` | alle Fotos (aus dem Redaktionssystem) |
@@ -19,17 +19,16 @@ Adressen: `/` (work, foto), `/video/`, `/projekte/<name>/`, `/about/`, `/leistun
 
 ## Einrichten
 
-1. **GitHub Pages:** Repository → Settings → Pages → „Deploy from a branch“, Branch `main`, Ordner `/ (root)`.
-   Ohne eigene Domain in `_config.yml` `baseurl: "/<repo-name>"` setzen.
-2. **Formular:** Bei formspree.io mit der Anfrage-Adresse ein Formular anlegen, die ID (Teil nach `/f/`) in den Einstellungen eintragen.
+1. **Netlify:** „Add new site“ → „Import an existing project“ → GitHub → dieses Repo. Build-Einstellungen kommen aus `netlify.toml`.
+2. **Formular:** läuft über Netlify Forms (Formular `anfrage`). In Netlify unter Forms die Formularerkennung aktivieren und unter „Form notifications“ die E-Mail-Adresse für Anfragen eintragen.
 3. **Redaktion:** Auf app.pagescms.org mit GitHub anmelden, Repository öffnen. Der Fotograf bekommt als Mitarbeiter (Collaborator) Zugriff.
-4. **Domain:** Unter Settings → Pages die eigene Domain eintragen, beim Domain-Anbieter die DNS-Einträge von GitHub setzen, danach `baseurl` wieder leeren und `url` setzen.
+4. **Domain:** In Netlify unter Domain management die eigene Domain hinzufügen, DNS beim Anbieter wie angezeigt setzen, danach in `_config.yml` `url` setzen.
 
 ## Lokal ansehen
 
 ```
-gem install jekyll
-jekyll serve
+bundle install
+bundle exec jekyll serve
 ```
 
 ## Fotos
