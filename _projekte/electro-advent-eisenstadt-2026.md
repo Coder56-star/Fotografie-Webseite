@@ -5,6 +5,10 @@ typ: foto
 kunde: Spätschicht Techno
 ort: Eisenstadt
 leistung: _leistungen/events-festivals.md
+beschreibung: |-
+  Erscheint in:
+
+  https://www.meinburgenland.at/artikel/advent-im-neuem-takt-electro-advent-in-eisenstadt/
 titelbild: /images/uploads/DSC05815-Enhanced-NR.jpg
 galerie:
   - /images/uploads/DSC05815-Enhanced-NR.jpg
