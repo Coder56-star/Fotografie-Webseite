@@ -4,12 +4,25 @@ permalink: /leistungen/
 bereich: leistungen
 ---
 {%- assign liste = site.leistungen | sort: "reihenfolge" -%}
+{%- assign projekte = site.projekte | sort: "date" | reverse -%}
 <h1 class="titel">Leistungen</h1>
 <ul class="kacheln">
   {%- for l in liste %}
   <li class="kachel">
     <a href="{{ l.url | relative_url }}">
-      <img src="{% include bild.html src=l.titelbild w=800 %}" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+      {%- assign bild = l.titelbild -%}
+      {%- if bild == nil or bild == "" -%}
+        {%- comment -%} Kein eigenes Titelbild: Titelbild des neuesten passenden Projekts {%- endcomment -%}
+        {%- for p in projekte -%}
+          {%- assign pslug = p.leistung | split: "/" | last | split: "." | first -%}
+          {%- if pslug == l.slug -%}{%- assign bild = p.titelbild -%}{%- break -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if bild and bild != "" %}
+      <img src="{% include bild.html src=bild w=800 %}" alt="" width="1200" height="1500" loading="lazy">
+      {%- else %}
+      <div class="kachel__leer" aria-hidden="true"></div>
+      {%- endif %}
       <h2 class="kachel__titel">{{ l.title }}</h2>
       <p class="kachel__arten">{{ l.arten | join: " · " }}</p>
       <p class="kachel__link">projekte ansehen →</p>
