@@ -8,6 +8,9 @@ leistung: _leistungen/events-festivals.md
 beschreibung: "Drei Tage Festival in der Altstadt: Bühnen, Künstler, Crew und Publikum. Fotografiert für die Social-Media-Kanäle und die Presse des Veranstalters, Auswahl am nächsten Morgen geliefert."
 titelbild: /images/uploads/stadtfestival-2026-titel.jpg
 video: ""
+links:
+  - titel: Instagram
+    url: https://www.instagram.com/jxlsi.visuals/
 galerie:
   - /images/uploads/stadtfestival-2026-01.jpg
   - /images/uploads/stadtfestival-2026-02.jpg

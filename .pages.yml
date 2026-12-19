@@ -79,6 +79,14 @@ content:
             max: 15
           maxsize: 2MB
           extensions: [jpg, jpeg, png, webp]
+      - name: links
+        label: Referenzen (Links)
+        type: object
+        list: true
+        description: z. B. Beitrag des Veranstalters, Artikel in der Zeitung, Instagram-Post. Öffnet sich in einem neuen Tab.
+        fields:
+          - { name: titel, label: Text auf dem Knopf, type: string, description: "z. B. „Beitrag auf Instagram“" }
+          - { name: url, label: Link, type: string, required: true, description: "Komplette Adresse, z. B. https://www.instagram.com/p/…" }
       - name: published
         label: Online
         type: boolean
@@ -144,7 +152,8 @@ content:
     icon: settings-02
     fields:
       - { name: name, label: Name, type: string, required: true }
-      - { name: portraet, label: Porträt, type: image }
+      - { name: logo, label: Logo, type: image, description: "Wird oben auf jeder Seite statt Name und Porträt gezeigt. Am besten PNG oder SVG mit transparentem Hintergrund in heller Farbe. Feld leeren = Name in Großbuchstaben." }
+      - { name: portraet, label: Porträt, type: image, description: "Für about me (und oben, solange kein Logo gesetzt ist)." }
       - { name: stadt, label: Stadt, type: string }
       - { name: seo_titel, label: "Google: Titel", type: string, description: "z. B. „Eventfotograf Linz“" }
       - { name: seo_beschreibung, label: "Google: Beschreibung", type: text }

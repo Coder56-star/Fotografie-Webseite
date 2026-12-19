@@ -1,0 +1,11 @@
+{%- comment -%}
+  Gibt die Adresse eines Bildes in passender Breite aus.
+  Online (Netlify, JEKYLL_ENV=production) verkleinert das Netlify Image CDN das Original automatisch,
+  lokal und in der Vorschau wird das Original verwendet.
+  Aufruf: {% include bild.html src=pfad w=800 %}
+{%- endcomment -%}
+{%- if jekyll.environment == "production" and include.src contains "/images/" -%}
+/.netlify/images?url={{ include.src | uri_escape }}&w={{ include.w }}&q=80
+{%- else -%}
+{{ include.src | relative_url }}
+{%- endif -%}

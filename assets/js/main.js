@@ -19,6 +19,14 @@
   var galerie = document.querySelector("[data-galerie]");
   if (galerie) {
     var links = Array.prototype.slice.call(galerie.querySelectorAll("a"));
+    // Seitenverhältnis jedes Fotos für das Ziegel-Raster setzen
+    links.forEach(function (a) {
+      var img = a.querySelector("img");
+      var setze = function () {
+        if (img.naturalWidth) a.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
+      };
+      if (img.complete) setze(); else img.addEventListener("load", setze);
+    });
     var box = document.createElement("dialog");
     box.className = "lightbox";
     box.setAttribute("aria-label", "Foto im Vollbild");

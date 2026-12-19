@@ -45,6 +45,7 @@ a { color: inherit; }
 }
 .marke { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; }
 .marke__bild { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.marke__logo { display: block; height: auto; max-height: 72px; max-width: min(320px, 80vw); width: auto; }
 .marke__name { font-weight: 600; font-size: 1.25rem; letter-spacing: 0.18em; text-transform: uppercase; }
 
 .nav { display: flex; gap: 22px; font-size: 0.95rem; align-items: center; }
@@ -118,17 +119,32 @@ a { color: inherit; }
   letter-spacing: 0.16em; text-transform: uppercase; text-align: center; margin: 16px 0 0;
 }
 
-/* Projektseite */
-.eckdaten { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 14px; font-size: 0.95rem; }
-.eckdaten div { display: flex; gap: 8px; }
-.eckdaten dt { color: var(--blaugrau); }
-.eckdaten dd { margin: 0; font-weight: 500; }
-.eckdaten a { text-decoration: none; }
-.beschreibung { max-width: 62ch; margin: 0 0 32px; }
+/* Projektseite: Fotos als Ziegel-Raster (gleich hohe Reihen), Infos darunter */
+.galerie { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
+.galerie::after { content: ""; flex-grow: 999; }
+.galerie__bild {
+  --r: 1.5; /* Seitenverhältnis, wird per Skript nach dem Laden gesetzt */
+  flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--reihe));
+  --reihe: 180px;
+  display: block; position: relative; overflow: hidden; cursor: zoom-in; background: var(--blau-hell);
+}
+.galerie__bild img { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; transition: opacity .3s; }
+.galerie__bild:hover img { opacity: 0.88; }
+@media (max-width: 640px) { .galerie { gap: 4px; } .galerie__bild { --reihe: 110px; } }
 
-.galerie { columns: 3 260px; column-gap: 8px; }
-.galerie__bild { display: block; margin: 0 0 8px; break-inside: avoid; cursor: zoom-in; background: var(--blau-hell); }
-@media (max-width: 640px) { .galerie { columns: 2; column-gap: 4px; } .galerie__bild { margin-bottom: 4px; } }
+.projektinfo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px 48px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rand); }
+@media (max-width: 720px) { .projektinfo { grid-template-columns: 1fr; } }
+.eckdaten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin: 0; font-size: 0.9rem; align-content: start; }
+.eckdaten dt { color: var(--blaugrau); font-size: 0.8rem; }
+.eckdaten dd { margin: 2px 0 0; font-weight: 500; }
+.eckdaten a { text-decoration: none; border-bottom: 1px solid var(--rand); }
+.beschreibung { max-width: 62ch; margin: 0; font-size: 0.95rem; }
+.referenzen { grid-column: 2; }
+@media (max-width: 720px) { .referenzen { grid-column: auto; } }
+.referenzen .klein { margin: 4px 0 8px; }
+.referenzen ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.referenzen a { display: inline-block; border: 1px solid var(--rand); padding: 6px 14px; font-size: 0.9rem; text-decoration: none; }
+.referenzen a:hover { border-color: var(--offwhite); }
 
 .video { position: relative; aspect-ratio: 16 / 9; margin: 0 0 8px; background: #000; }
 .video img { width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
@@ -139,7 +155,8 @@ a { color: inherit; }
 }
 .video__play { width: 72px; height: 72px; border-radius: 50%; background: var(--offwhite); color: var(--blau); display: grid; place-items: center; font-size: 1.4rem; padding-left: 4px; }
 .video__start small { color: var(--offwhite); opacity: .8; max-width: 36ch; font-weight: 400; }
-.video + .galerie { margin-top: 8px; }
+.video + .galerie { margin-top: 6px; }
+.video { margin-top: 24px; }
 
 .blaettern { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .blaettern a { text-decoration: none; }

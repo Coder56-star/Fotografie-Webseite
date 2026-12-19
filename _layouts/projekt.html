@@ -17,16 +17,10 @@ bereich: work
 <article class="projektseite">
   <p class="zurueck"><a href="{{ zurueck | relative_url }}">← work</a></p>
   <h1 class="titel titel--links">{{ page.title }}</h1>
-  <dl class="eckdaten">
-    {%- if page.kunde %}<div><dt>Kunde</dt><dd>{{ page.kunde }}</dd></div>{% endif %}
-    {%- if page.ort %}<div><dt>Ort</dt><dd>{{ page.ort }}</dd></div>{% endif %}
-    <div><dt>Leistung</dt><dd>{% if leistung %}<a href="{{ leistung.url | relative_url }}">{{ leistung.title }}</a> · {% endif %}{% if page.typ == "video" %}Video{% else %}Foto{% endif %}</dd></div>
-  </dl>
-  {%- if page.beschreibung %}<p class="beschreibung">{{ page.beschreibung }}</p>{% endif %}
 
   {%- if page.video and page.video != "" %}
   <div class="video" data-video="{{ page.video | escape }}">
-    <img src="{{ page.titelbild | relative_url }}" alt="" loading="lazy">
+    <img src="{% include bild.html src=page.titelbild w=1600 %}" alt="" loading="lazy">
     <button type="button" class="video__start">
       <span class="video__play" aria-hidden="true">▶</span>
       <span>Video abspielen</span>
@@ -38,12 +32,34 @@ bereich: work
   {%- if page.galerie and page.galerie.size > 0 %}
   <div class="galerie" data-galerie>
     {%- for bild in page.galerie %}
-    <a href="{{ bild | relative_url }}" class="galerie__bild">
-      <img src="{{ bild | relative_url }}" alt="{{ page.title | escape }}, Foto {{ forloop.index }}" loading="lazy" decoding="async">
+    <a href="{% include bild.html src=bild w=2000 %}" class="galerie__bild">
+      <img src="{% include bild.html src=bild w=800 %}" alt="{{ page.title | escape }}, Foto {{ forloop.index }}"{% if forloop.index > 6 %} loading="lazy"{% endif %}>
     </a>
     {%- endfor %}
   </div>
   {%- endif %}
+
+  <section class="projektinfo" aria-label="Über das Projekt">
+    <dl class="eckdaten">
+      {%- if page.kunde %}<div><dt>Kunde</dt><dd>{{ page.kunde }}</dd></div>{% endif %}
+      {%- if page.ort %}<div><dt>Ort</dt><dd>{{ page.ort }}</dd></div>{% endif %}
+      <div><dt>Leistung</dt><dd>{% if leistung %}<a href="{{ leistung.url | relative_url }}">{{ leistung.title }}</a> · {% endif %}{% if page.typ == "video" %}Video{% else %}Foto{% endif %}</dd></div>
+      {%- if page.date %}<div><dt>Datum</dt><dd>{{ page.date | date: "%m / %Y" }}</dd></div>{% endif %}
+    </dl>
+    {%- if page.beschreibung and page.beschreibung != "" %}<p class="beschreibung">{{ page.beschreibung }}</p>{% endif %}
+    {%- assign links = page.links | where_exp: "l", "l.url" -%}
+    {%- if links.size > 0 %}
+    <div class="referenzen">
+      <h2 class="klein">Referenzen</h2>
+      <ul>
+        {%- for l in links %}
+        {%- if l.url contains "://" %}{% assign ziel = l.url | strip %}{% else %}{% assign ziel = l.url | strip | prepend: "https://" %}{% endif %}
+        <li><a href="{{ ziel | escape }}" target="_blank" rel="noopener">{{ l.titel | default: ziel }} <span aria-hidden="true">↗</span></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+  </section>
 
   <nav class="blaettern" aria-label="Weitere Projekte">
     {%- if vorher %}<a href="{{ vorher.url | relative_url }}">← {{ vorher.title }}</a>{% else %}<span></span>{% endif %}
