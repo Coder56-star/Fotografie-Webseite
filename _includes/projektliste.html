@@ -6,7 +6,7 @@
   {%- for p in include.items %}
   <li class="projekt">
     <a href="{{ p.url | relative_url }}">
-      <img src="{{ p.titelbild | relative_url }}" alt="{{ p.title | escape }}" width="1800" height="1000"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+      <img src="{% include bild.html src=p.titelbild w=1600 %}" alt="{{ p.title | escape }}" width="1800" height="1000"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
       <h2 class="projekt__titel">{{ p.title }}</h2>
     </a>
   </li>

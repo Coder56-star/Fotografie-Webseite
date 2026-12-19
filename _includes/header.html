@@ -2,8 +2,12 @@
 {%- assign bereich = page.bereich | default: "" -%}
 <header class="kopf">
   <a class="marke" href="{{ '/' | relative_url }}">
-    {%- if s.portraet %}<img class="marke__bild" src="{{ s.portraet | relative_url }}" alt="" width="56" height="56">{% endif %}
+    {%- if s.logo and s.logo != "" %}
+    <img class="marke__logo" src="{{ s.logo | relative_url }}" alt="{{ s.name | escape }}">
+    {%- else %}
+    {%- if s.portraet and s.portraet != "" %}<img class="marke__bild" src="{% include bild.html src=s.portraet w=160 %}" alt="" width="56" height="56">{% endif %}
     <span class="marke__name">{{ s.name }}</span>
+    {%- endif %}
   </a>
   <nav class="nav" aria-label="Hauptmenü">
     <a href="{{ '/' | relative_url }}"{% if bereich == "work" %} aria-current="page"{% endif %}>work</a>
