@@ -126,6 +126,38 @@
       if (opt) opt.selected = true;
     }
 
+    // Daten für die Benachrichtigungs-Mail aufbereiten: feste Reihenfolge,
+    // leere Felder weglassen, Datum als TT.MM.JJJJ, aussagekräftiger Betreff
+    var anfrageDaten = function (f) {
+      var fd = new FormData(f);
+      var datum = fd.get("Wunschdatum") || "";
+      var m = datum.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) datum = m[3] + "." + m[2] + "." + m[1];
+      var werte = {
+        "Name": fd.get("Name"),
+        "email": fd.get("email"),
+        "Telefon": fd.get("Telefon"),
+        "Firma": fd.get("Firma"),
+        "Leistung": fd.get("Leistung"),
+        "Foto oder Video": fd.get("Foto oder Video"),
+        "Wunschdatum": datum,
+        "Ort": fd.get("Ort"),
+        "Budget": fd.get("Budget"),
+        "Nachricht": fd.get("Nachricht"),
+        "Datenschutz": fd.get("Datenschutz")
+      };
+      var betreff = "Anfrage: " + [werte.Leistung, datum, werte.Name].filter(Boolean).join(" · ");
+      var p = new URLSearchParams();
+      p.append("form-name", fd.get("form-name"));
+      p.append("subject", betreff);
+      if (fd.get("bot-field")) p.append("bot-field", fd.get("bot-field"));
+      Object.keys(werte).forEach(function (k) {
+        var v = (werte[k] || "").toString().trim();
+        if (v) p.append(k, v);
+      });
+      return p;
+    };
+
     var status = form.querySelector(".formular__status");
     var danke = document.querySelector(".danke");
     form.addEventListener("submit", function (e) {
@@ -135,7 +167,7 @@
       status.textContent = "Wird gesendet …";
       fetch(form.getAttribute("action"), {
         method: "POST",
-        body: new URLSearchParams(new FormData(form)).toString(),
+        body: anfrageDaten(form).toString(),
         headers: { "Content-Type": "application/x-www-form-urlencoded" }
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
