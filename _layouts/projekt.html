@@ -61,7 +61,14 @@ bereich: projekte
     </div>
     {%- endif %}
 
+    {%- if page.geschichte and page.geschichte.size > 0 %}
+  </div>
+  {% include geschichte.html bausteine=page.geschichte titel=page.title %}
+  <div class="inhalt">
+    {%- endif %}
+
     {%- if page.galerie and page.galerie.size > 0 %}
+    {%- if page.geschichte and page.geschichte.size > 0 %}<h2 class="alle-bilder">Alle Bilder</h2>{% endif %}
     <div class="galerie" data-galerie>
       {%- for bild in page.galerie %}
       <a href="{% include bild.html src=bild w=2000 %}" class="galerie__bild">
@@ -71,9 +78,19 @@ bereich: projekte
     </div>
     {%- endif %}
 
+    {%- unless page.geschichte and page.geschichte.size > 0 and nachher %}
     <nav class="blaettern" aria-label="Weitere Projekte">
       {%- if vorher %}<a href="{{ vorher.url | relative_url }}">← {{ vorher.title }}</a>{% else %}<span></span>{% endif %}
       {%- if nachher %}<a href="{{ nachher.url | relative_url }}">{{ nachher.title }} →</a>{% endif %}
     </nav>
+    {%- endunless %}
   </div>
+
+  {%- if page.geschichte and page.geschichte.size > 0 and nachher %}
+  <a class="naechstes" href="{{ nachher.url | relative_url }}">
+    <img src="{% include bild.html src=nachher.titelbild w=2000 %}" alt="" loading="lazy" decoding="async">
+    <span class="ueberzeile">Nächstes Projekt</span>
+    <span class="naechstes__titel">{{ nachher.title }} →</span>
+  </a>
+  {%- endif %}
 </article>

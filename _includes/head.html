@@ -31,6 +31,33 @@
 <link rel="icon" href="{{ '/assets/icons/icon-64.png' | relative_url }}" type="image/png">
 <link rel="apple-touch-icon" href="{{ '/assets/icons/icon-180.png' | relative_url }}">
 <meta name="theme-color" content="#172A39">
+<script>
+/* Fließender Übergang zwischen Projektkarte und Projektseite (nur wo der Browser es kann) */
+(function () {
+  var markiere = function (adresse) {
+    if (!adresse) return;
+    var pfad = new URL(adresse).pathname;
+    var a = Array.prototype.find.call(document.querySelectorAll(".karte, .naechstes"), function (x) { return x.pathname === pfad; });
+    if (a) (a.querySelector(".karte__bild") || a).style.viewTransitionName = "projektbild";
+    return a;
+  };
+  addEventListener("pageswap", function (e) {
+    if (e.viewTransition && e.activation && markiere(e.activation.entry.url)) {
+      var kopf = document.querySelector(".held--projekt");
+      if (kopf) kopf.style.viewTransitionName = "none";
+    }
+  });
+  addEventListener("pagereveal", function (e) {
+    if (e.viewTransition && window.navigation && navigation.activation && navigation.activation.from && !document.querySelector(".held--projekt")) {
+      var a = markiere(navigation.activation.from.url);
+      if (a) e.viewTransition.finished.then(function () { a.querySelector(".karte__bild").style.viewTransitionName = ""; });
+    }
+  });
+  addEventListener("pageshow", function (e) {
+    if (e.persisted) document.querySelectorAll(".karte__bild, .naechstes, .held--projekt").forEach(function (x) { x.style.viewTransitionName = ""; });
+  });
+})();
+</script>
 <link rel="preload" href="{{ '/assets/fonts/archivo-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
