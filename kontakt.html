@@ -1,5 +1,5 @@
 ---
-title: Contact me
+title: Kontakt
 permalink: /kontakt/
 bereich: kontakt
 ---
@@ -7,7 +7,8 @@ bereich: kontakt
 {%- assign liste = site.leistungen | sort: "reihenfolge" -%}
 <div class="kontakt">
   <section class="kontakt__formular">
-    <h1 class="titel titel--links">Lass uns über dein Projekt reden.</h1>
+    <p class="ueberzeile">Kontakt</p>
+    <h1 class="titel">Lass uns über dein Event reden.</h1>
     <form class="formular" name="anfrage" action="{{ '/kontakt/danke/' | relative_url }}" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-formular>
       <input type="hidden" name="form-name" value="anfrage">
       <input type="hidden" name="subject" data-remove-prefix value="Neue Anfrage über die Webseite">
@@ -43,7 +44,7 @@ bereich: kontakt
       <p class="formular__status feld--ganz" role="status" aria-live="polite"></p>
     </form>
     <div class="danke" hidden tabindex="-1">
-      <h2 class="titel titel--links">Danke für deine Anfrage!</h2>
+      <h2 class="titel">Danke für deine Anfrage!</h2>
       <p>Sie ist bei mir angekommen. Ich melde mich {{ s.antwortzeit }}.</p>
     </div>
   </section>

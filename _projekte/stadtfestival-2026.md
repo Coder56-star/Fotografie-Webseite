@@ -4,7 +4,7 @@ date: 2026-06-14
 typ: foto
 kunde: "Kulturverein Altstadt"
 ort: Linz
-leistung: _leistungen/events-festivals.md
+leistung: _leistungen/events.md
 beschreibung: "Drei Tage Festival in der Altstadt: Bühnen, Künstler, Crew und Publikum. Fotografiert für die Social-Media-Kanäle und die Presse des Veranstalters, Auswahl am nächsten Morgen geliefert."
 titelbild: /images/uploads/stadtfestival-2026-titel.jpg
 video: ""

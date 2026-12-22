@@ -17,7 +17,7 @@ collections:
 
 defaults:
   - scope: { path: "", type: projekte }
-    values: { layout: projekt, bereich: work }
+    values: { layout: projekt, bereich: projekte }
   - scope: { path: "", type: leistungen }
     values: { layout: leistung, bereich: leistungen }
   - scope: { path: "" }

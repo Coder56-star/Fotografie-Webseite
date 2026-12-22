@@ -1,0 +1,17 @@
+---
+title: Über mich
+permalink: /ueber-mich/
+bereich: about
+---
+{%- assign a = site.data.about -%}{%- assign s = site.data.settings -%}
+<section class="about">
+  {%- if s.portraet and s.portraet != "" %}<img class="about__bild" src="{% include bild.html src=s.portraet w=900 %}" alt="Porträt von {{ s.name | escape }}" width="900" height="1100">{% endif %}
+  <div>
+    <p class="ueberzeile">Über mich</p>
+    <h1 class="titel">{{ a.ueberschrift }}</h1>
+    <div class="about__text">{{ a.text | markdownify }}</div>
+    {%- if a.fakten %}
+    <ul class="fakten">{% for f in a.fakten %}<li>{{ f }}</li>{% endfor %}</ul>
+    {%- endif %}
+  </div>
+</section>

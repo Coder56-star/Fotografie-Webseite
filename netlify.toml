@@ -15,3 +15,26 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Alte Adressen (vor dem Umbau) auf die neuen Seiten leiten
+[[redirects]]
+  from = "/about/*"
+  to = "/ueber-mich/"
+[[redirects]]
+  from = "/video/*"
+  to = "/projekte/"
+[[redirects]]
+  from = "/leistungen/events-festivals/*"
+  to = "/leistungen/events/"
+[[redirects]]
+  from = "/leistungen/hochzeiten/*"
+  to = "/leistungen/sport/"
+[[redirects]]
+  from = "/leistungen/hotel-tourismus/*"
+  to = "/leistungen/"
+[[redirects]]
+  from = "/leistungen/brand-produkt/*"
+  to = "/leistungen/"
+[[redirects]]
+  from = "/leistungen/portraet-people/*"
+  to = "/leistungen/firmenshootings/"

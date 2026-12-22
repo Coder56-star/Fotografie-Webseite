@@ -1,26 +1,24 @@
 {%- assign s = site.data.settings -%}
 {%- assign bereich = page.bereich | default: "" -%}
-<header class="kopf">
+{%- capture punkte %}
+    <a href="{{ '/leistungen/' | relative_url }}"{% if bereich == "leistungen" %} aria-current="page"{% endif %}>Leistungen</a>
+    <a href="{{ '/projekte/' | relative_url }}"{% if bereich == "projekte" %} aria-current="page"{% endif %}>Projekte</a>
+    <a href="{{ '/referenzen/' | relative_url }}"{% if bereich == "kunden" %} aria-current="page"{% endif %}>Kunden</a>
+    <a href="{{ '/ueber-mich/' | relative_url }}"{% if bereich == "about" %} aria-current="page"{% endif %}>Über mich</a>
+    <a href="{{ '/kontakt/' | relative_url }}"{% if bereich == "kontakt" %} aria-current="page"{% endif %}>Kontakt</a>
+    <a class="knopf" href="{{ '/kontakt/' | relative_url }}">Event anfragen</a>
+{%- endcapture -%}
+<header class="kopf{% if page.randlos %} kopf--ueber-bild{% endif %}">
   <a class="marke" href="{{ '/' | relative_url }}">
     {%- if s.logo and s.logo != "" %}
-    <img class="marke__logo" src="{{ s.logo | relative_url }}" alt="{{ s.name | escape }}">
+    <img src="{{ s.logo | relative_url }}" alt="{{ s.name | escape }}, Foto &amp; Video, zur Startseite">
     {%- else %}
-    {%- if s.portraet and s.portraet != "" %}<img class="marke__bild" src="{% include bild.html src=s.portraet w=160 %}" alt="" width="56" height="56">{% endif %}
-    <span class="marke__name">{{ s.name }}</span>
+    <span>{{ s.name }}</span>
     {%- endif %}
   </a>
-  <nav class="nav" aria-label="Hauptmenü">
-    <a href="{{ '/' | relative_url }}"{% if bereich == "work" %} aria-current="page"{% endif %}>work</a>
-    <a href="{{ '/about/' | relative_url }}"{% if bereich == "about" %} aria-current="page"{% endif %}>about me</a>
-    <a class="nav__extra" href="{{ '/leistungen/' | relative_url }}"{% if bereich == "leistungen" %} aria-current="page"{% endif %}>leistungen</a>
-    <a class="nav__extra" href="{{ '/kontakt/' | relative_url }}"{% if bereich == "kontakt" %} aria-current="page"{% endif %}>contact me</a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen">☰</button>
+  <nav class="nav" aria-label="Hauptmenü">{{ punkte }}
   </nav>
-  <div class="menue" id="menue" hidden>
-    <a href="{{ '/' | relative_url }}">work</a>
-    <a href="{{ '/about/' | relative_url }}">about me</a>
-    <a href="{{ '/leistungen/' | relative_url }}">leistungen</a>
-    <a href="{{ '/kontakt/' | relative_url }}">contact me</a>
-    {%- if s.instagram != "" %}<a href="https://instagram.com/{{ s.instagram }}" rel="me">instagram</a>{% endif %}
-  </div>
+  <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen">☰</button>
+  <nav class="menue" id="menue" aria-label="Menü" hidden>{{ punkte }}
+  </nav>
 </header>

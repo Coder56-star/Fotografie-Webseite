@@ -1,8 +1,8 @@
 ---
 layout: default
-bereich: work
+bereich: projekte
 ---
-{%- assign liste = site.projekte | where: "typ", page.typ | sort: "date" | reverse -%}
+{%- assign liste = site.projekte | sort: "date" | reverse -%}
 {%- assign vorher = nil -%}{%- assign nachher = nil -%}
 {%- for p in liste -%}
   {%- if p.url == page.url -%}
@@ -13,10 +13,9 @@ bereich: work
 {%- endfor -%}
 {%- assign lslug = page.leistung | split: "/" | last | split: "." | first -%}
 {%- assign leistung = site.leistungen | where: "slug", lslug | first -%}
-{%- if page.typ == "video" %}{% assign zurueck = '/video/' %}{% else %}{% assign zurueck = '/' %}{% endif -%}
 <article class="projektseite">
-  <p class="zurueck"><a href="{{ zurueck | relative_url }}">← work</a></p>
-  <h1 class="titel titel--links">{{ page.title }}</h1>
+  <p class="zurueck"><a href="{{ '/projekte/' | relative_url }}">← Alle Projekte</a></p>
+  <h1 class="titel">{{ page.title }}</h1>
 
   {%- if page.video and page.video != "" %}
   <div class="video" data-video="{{ page.video | escape }}">
@@ -50,7 +49,7 @@ bereich: work
     {%- assign links = page.links | where_exp: "l", "l.url" -%}
     {%- if links.size > 0 %}
     <div class="referenzen">
-      <h2 class="klein">Referenzen</h2>
+      <h2 class="klein">Veröffentlicht bei</h2>
       <ul>
         {%- for l in links %}
         {%- if l.url contains "://" %}{% assign ziel = l.url | strip %}{% else %}{% assign ziel = l.url | strip | prepend: "https://" %}{% endif %}

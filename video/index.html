@@ -1,7 +1,0 @@
----
-title: Video
-bereich: work
----
-{%- assign items = site.projekte | where: "typ", "video" | sort: "date" | reverse -%}
-{% include umschalter.html typ="video" %}
-{% include projektliste.html items=items %}

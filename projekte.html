@@ -1,0 +1,9 @@
+---
+title: Projekte
+permalink: /projekte/
+bereich: projekte
+---
+{%- assign projekte = site.projekte | sort: "date" | reverse -%}
+<p class="ueberzeile">Projekte</p>
+<h1 class="titel">Alle Projekte</h1>
+{% include projektkarten.html items=projekte %}

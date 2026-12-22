@@ -28,7 +28,7 @@ content:
         label: Titel
         type: string
         required: true
-        description: Mit Jahr, z. B. „Stadtfestival 2026“. Wird in Großbuchstaben angezeigt.
+        description: Mit Jahr, z. B. „Stadtfestival 2026“.
       - name: date
         label: Datum
         type: date
@@ -65,7 +65,7 @@ content:
         label: Titelbild
         type: image
         required: true
-        description: Querformat, ca. 2.000 px breit, für die Liste auf der Startseite.
+        description: Querformat, ca. 2.000 px breit. Wird auf den Projektkarten gezeigt.
       - name: video
         label: Video-Link
         type: string
@@ -80,7 +80,7 @@ content:
           maxsize: 2MB
           extensions: [jpg, jpeg, png, webp]
       - name: links
-        label: Referenzen (Links)
+        label: "Veröffentlicht bei (Links)"
         type: object
         list: true
         description: z. B. Beitrag des Veranstalters, Artikel in der Zeitung, Instagram-Post. Öffnet sich in einem neuen Tab.
@@ -107,23 +107,43 @@ content:
         label: Name
         type: string
         required: true
-      - name: arten
-        label: Foto, Video oder beides
-        type: select
-        options:
-          multiple: true
-          values: [foto, video]
+      - name: unterzeile
+        label: Unterzeile
+        type: string
+        description: z. B. „Festivals · Clubs · Stadtfeste“
       - name: titelbild
         label: Titelbild
         type: image
-        description: Hochformat (4:5).
+        description: Querformat. Leer lassen = Titelbild des neuesten Projekts mit dieser Leistung.
       - name: reihenfolge
         label: Reihenfolge
         type: number
         description: Kleinere Zahl steht weiter vorne.
 
+  - name: startseite
+    label: Startseite
+    type: file
+    path: _data/startseite.yml
+    icon: home
+    fields:
+      - { name: titelbild, label: Großes Titelbild, type: image, required: true, description: "Querformat, mindestens 2.000 px breit." }
+      - { name: ueberzeile, label: Kleine orange Zeile, type: string }
+      - { name: ueberschrift, label: Überschrift, type: string, required: true }
+      - { name: projektzahl, label: Projektzahl, type: string, description: "z. B. „40+“. Leer lassen = wird automatisch aus den Projekten auf der Webseite gezählt." }
+      - { name: projektzahl_jahr, label: Jahr zur Projektzahl, type: number, description: "z. B. 2026. Bitte zusammen mit der Projektzahl ändern." }
+      - name: bewertungen
+        label: Kundenbewertungen
+        type: object
+        list: true
+        description: Nur echte Bewertungen mit Einverständnis. Die ersten drei werden gezeigt, ohne Bewertungen entfällt der Bereich.
+        fields:
+          - { name: text, label: Text, type: text, required: true }
+          - { name: name, label: Name, type: string, required: true }
+          - { name: anlass, label: Anlass, type: string, description: "z. B. „Stadtfestival 2026“" }
+          - { name: sterne, label: Sterne (1 bis 5), type: number, default: 5 }
+
   - name: about
-    label: About me
+    label: Über mich
     type: file
     path: _data/about.yml
     icon: user
@@ -152,8 +172,8 @@ content:
     icon: settings-02
     fields:
       - { name: name, label: Name, type: string, required: true }
-      - { name: logo, label: Logo, type: image, description: "Wird oben auf jeder Seite statt Name und Porträt gezeigt. Am besten PNG oder SVG mit transparentem Hintergrund in heller Farbe. Feld leeren = Name in Großbuchstaben." }
-      - { name: portraet, label: Porträt, type: image, description: "Für about me (und oben, solange kein Logo gesetzt ist)." }
+      - { name: logo, label: Logo, type: image, description: "Wird oben links auf jeder Seite gezeigt. Am besten PNG oder SVG mit transparentem Hintergrund in heller Farbe. Feld leeren = Name als Text." }
+      - { name: portraet, label: Porträt, type: image, description: "Für die Seite „Über mich“." }
       - { name: stadt, label: Stadt, type: string }
       - { name: seo_titel, label: "Google: Titel", type: string, description: "z. B. „Eventfotograf Linz“" }
       - { name: seo_beschreibung, label: "Google: Beschreibung", type: text }

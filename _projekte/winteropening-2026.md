@@ -4,7 +4,7 @@ date: 2026-12-05
 typ: foto
 kunde: "Hotel Alpenblick"
 ort: Saalbach
-leistung: _leistungen/hotel-tourismus.md
+leistung: _leistungen/events.md
 beschreibung: "Saisonstart im Hotel Alpenblick: Gäste, Après-Ski und die Abendstimmung auf der Terrasse. Für Website, Newsletter und Instagram des Hotels."
 titelbild: /images/uploads/winteropening-2026-titel.jpg
 video: ""
