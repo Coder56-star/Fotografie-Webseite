@@ -11,6 +11,6 @@ Moosbrunner Straße 23B/1
 
 E-Mail: luttenbergerjulian321@gmail.com
 
-Tätigkeit: Eventfotografie
+Tätigkeit: Fotografie und Videografie
 
-Alle Fotos auf dieser Seite sind urheberrechtlich geschützt und dürfen nicht ohne Zustimmung verwendet werden.
+Alle Fotos und Videos auf dieser Seite sind urheberrechtlich geschützt und dürfen nicht ohne Zustimmung verwendet werden.

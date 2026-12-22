@@ -17,7 +17,7 @@ Diese Seite setzt keine Cookies und verwendet keine Analyse-Tools. Die Schrift w
 
 ## Kontaktformular
 
-Anfragen über das Formular werden über Netlify Forms (Netlify Inc., USA) gespeichert und per E-Mail an mich weitergeleitet. Verarbeitet werden die Angaben, die du ins Formular eingibst. Rechtsgrundlage ist deine Einwilligung und die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. a und b DSGVO). Die Daten werden gelöscht, sobald sie für die Anfrage nicht mehr gebraucht werden.
+Anfragen über das Formular werden über Netlify Forms (Netlify Inc., USA) gespeichert und per E-Mail an mich weitergeleitet. Mein E-Mail-Postfach liegt bei Gmail (Google Ireland Limited). Verarbeitet werden die Angaben, die du ins Formular eingibst. Rechtsgrundlage ist deine Einwilligung und die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. a und b DSGVO). Die Daten werden gelöscht, sobald sie für die Anfrage nicht mehr gebraucht werden.
 
 ## Videos
 

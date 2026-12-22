@@ -3,8 +3,8 @@
 lang: de
 permalink: pretty
 
-# Gehostet bei Netlify: baseurl bleibt leer. Nach dem Verbinden der Domain url setzen.
-url: ""
+# Gehostet bei Netlify: baseurl bleibt leer. Nach dem Verbinden der eigenen Domain url auf diese ändern.
+url: "https://fotografie-webseite.netlify.app"
 baseurl: ""
 
 collections:
@@ -31,3 +31,7 @@ exclude:
   - netlify.toml
   - .ruby-version
   - vendor
+  - netlify
+  - node_modules
+  - package.json
+  - package-lock.json

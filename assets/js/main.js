@@ -144,9 +144,21 @@
     // ?leistung=events vorauswählen (von den Leistungs-Seiten)
     var slug = new URLSearchParams(location.search).get("leistung");
     if (slug) {
-      var opt = form.querySelector('option[data-slug="' + slug.replace(/[^\w-]/g, "") + '"]');
-      if (opt) opt.selected = true;
+      var vorwahl = form.querySelector('[data-slug="' + slug.replace(/[^\w-]/g, "") + '"]');
+      if (vorwahl) vorwahl.checked = true;
     }
+
+    // Mindestens eine Leistung ist Pflicht, "Sonstiges" blendet ein Textfeld ein
+    var leistungen = Array.prototype.slice.call(form.querySelectorAll('[name="Leistung"]'));
+    var sonstiges = form.querySelector("[data-sonstiges]");
+    var sonstigesFeld = form.querySelector("[data-sonstiges-feld]");
+    var pruefeLeistungen = function () {
+      var eine = leistungen.some(function (x) { return x.checked; });
+      leistungen[0].setCustomValidity(eine ? "" : "Bitte wähle mindestens eine Leistung aus.");
+      sonstigesFeld.hidden = !sonstiges.checked;
+    };
+    leistungen.forEach(function (x) { x.addEventListener("change", pruefeLeistungen); });
+    pruefeLeistungen();
 
     // Daten für die Benachrichtigungs-Mail aufbereiten: feste Reihenfolge,
     // leere Felder weglassen, Datum als TT.MM.JJJJ, aussagekräftiger Betreff
@@ -158,9 +170,8 @@
       var werte = {
         "Name": fd.get("Name"),
         "email": fd.get("email"),
-        "Telefon": fd.get("Telefon"),
-        "Firma": fd.get("Firma"),
-        "Leistung": fd.get("Leistung"),
+        "Leistung": fd.getAll("Leistung").join(", "),
+        "Sonstiges": sonstiges.checked ? fd.get("Sonstiges") : "",
         "Foto oder Video": fd.get("Foto oder Video"),
         "Wunschdatum": datum,
         "Ort": fd.get("Ort"),
@@ -182,6 +193,11 @@
 
     var status = form.querySelector(".formular__status");
     var danke = document.querySelector(".danke");
+    danke.querySelector("[data-neue-anfrage]").addEventListener("click", function () {
+      danke.hidden = true;
+      form.hidden = false;
+      form.querySelector("#f-name").focus();
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var senden = form.querySelector('button[type="submit"]');
@@ -195,6 +211,8 @@
         if (!r.ok) throw new Error(r.status);
         status.textContent = "";
         form.reset();
+        pruefeLeistungen();
+        senden.disabled = false;
         form.hidden = true;
         danke.hidden = false;
         danke.focus();

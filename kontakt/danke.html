@@ -2,7 +2,11 @@
 title: Danke
 permalink: /kontakt/danke/
 bereich: kontakt
+noindex: true
 ---
-<h1 class="titel">Danke für deine Anfrage!</h1>
-<p class="mitte">Sie ist bei mir angekommen. Ich melde mich {{ site.data.settings.antwortzeit }}.</p>
-<p class="mitte"><a class="knopf" href="{{ '/projekte/' | relative_url }}">Projekte ansehen</a></p>
+<div class="danke">
+  <p class="ueberzeile">Anfrage gesendet</p>
+  <h1>Danke für deine Anfrage!</h1>
+  <p>Sie ist bei mir angekommen. Ich melde mich {{ site.data.settings.antwortzeit }}.</p>
+  <p class="danke__links"><a href="{{ '/projekte/' | relative_url }}">Projekte ansehen →</a></p>
+</div>

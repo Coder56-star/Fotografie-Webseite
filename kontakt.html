@@ -2,28 +2,37 @@
 title: Kontakt
 permalink: /kontakt/
 bereich: kontakt
+beschreibung: Event, Sport, Taufe oder Firmenshooting anfragen. Schreib mir Datum, Ort und worum es geht, ich melde mich meist innerhalb von 24 Stunden.
 ---
 {%- assign s = site.data.settings -%}
 {%- assign liste = site.leistungen | sort: "reihenfolge" -%}
 <div class="kontakt">
-  <section class="kontakt__formular">
+  <section>
     <p class="ueberzeile">Kontakt</p>
     <h1 class="titel">Lass uns über dein Event reden.</h1>
+    <dl class="kontakt__direkt">
+      {%- if s.email != "" %}<dt>E-Mail</dt><dd><a href="mailto:{{ s.email }}">{{ s.email }}</a></dd>{% endif %}
+      {%- if s.telefon != "" %}<dt>Telefon</dt><dd><a href="tel:{{ s.telefon | remove: ' ' }}">{{ s.telefon }}</a></dd>{% endif %}
+      {%- if s.instagram != "" %}<dt>Instagram</dt><dd><a href="https://instagram.com/{{ s.instagram }}">@{{ s.instagram }}</a></dd>{% endif %}
+      {%- if s.antwortzeit != "" %}<dt>Antwort</dt><dd>{{ s.antwortzeit }}</dd>{% endif %}
+    </dl>
+  </section>
+  <section aria-label="Anfrage">
     <form class="formular" name="anfrage" action="{{ '/kontakt/danke/' | relative_url }}" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-formular>
       <input type="hidden" name="form-name" value="anfrage">
       <input type="hidden" name="subject" data-remove-prefix value="Neue Anfrage über die Webseite">
       <input type="text" name="bot-field" tabindex="-1" autocomplete="off" class="unsichtbar" aria-hidden="true">
       <div class="feld"><label for="f-name">Name *</label><input id="f-name" name="Name" required autocomplete="name"></div>
-      <div class="feld"><label for="f-firma">Firma (optional)</label><input id="f-firma" name="Firma" autocomplete="organization"></div>
       <div class="feld"><label for="f-mail">E-Mail *</label><input id="f-mail" name="email" type="email" required autocomplete="email"></div>
-      <div class="feld"><label for="f-tel">Telefon</label><input id="f-tel" name="Telefon" type="tel" autocomplete="tel"></div>
-      <div class="feld"><label for="f-leistung">Leistung *</label>
-        <select id="f-leistung" name="Leistung" required>
-          <option value="">Bitte wählen</option>
-          {%- for l in liste %}<option value="{{ l.title | escape }}" data-slug="{{ l.slug }}">{{ l.title }}</option>{% endfor %}
-          <option value="Sonstiges">Sonstiges</option>
-        </select></div>
-      <fieldset class="feld"><legend>Was brauchst du? *</legend>
+      <fieldset class="feld feld--ganz" data-mindestens-eins><legend>Was brauchst du? * <small>(mehreres möglich)</small></legend>
+        <div class="wahl">
+          {%- for l in liste %}
+          <label><input type="checkbox" name="Leistung" value="{{ l.title | escape }}" data-slug="{{ l.slug }}"><span>{{ l.title }}</span></label>
+          {%- endfor %}
+          <label><input type="checkbox" name="Leistung" value="Sonstiges" data-sonstiges><span>Sonstiges</span></label>
+        </div></fieldset>
+      <div class="feld feld--ganz" data-sonstiges-feld><label for="f-sonstiges">Sonstiges: was genau?</label><input id="f-sonstiges" name="Sonstiges" placeholder="z. B. Hochzeit, Konzert, Produktfotos …"></div>
+      <fieldset class="feld feld--ganz"><legend>Foto oder Video? *</legend>
         <div class="wahl">
           <label><input type="radio" name="Foto oder Video" value="Foto" required><span>Foto</span></label>
           <label><input type="radio" name="Foto oder Video" value="Video"><span>Video</span></label>
@@ -31,29 +40,23 @@ bereich: kontakt
         </div></fieldset>
       <div class="feld"><label for="f-datum">Datum *</label><input id="f-datum" name="Wunschdatum" type="date" required></div>
       <div class="feld"><label for="f-ort">Ort</label><input id="f-ort" name="Ort"></div>
-      <div class="feld feld--ganz"><label for="f-budget">Budgetrahmen (optional)</label>
+      <div class="feld"><label for="f-budget">Budget (optional)</label>
         <select id="f-budget" name="Budget">
           <option value="">Keine Angabe</option>
           <option>bis 500 €</option><option>500–1.000 €</option><option>1.000–2.500 €</option><option>2.500–5.000 €</option><option>über 5.000 €</option><option>Weiß ich noch nicht</option>
         </select></div>
       <div class="feld feld--ganz"><label for="f-nachricht">Nachricht *</label>
-        <textarea id="f-nachricht" name="Nachricht" rows="6" required placeholder="Erzähl kurz, worum es geht: Anlass, Dauer, wofür die Bilder gebraucht werden …"></textarea></div>
+        <textarea id="f-nachricht" name="Nachricht" rows="6" required placeholder="Anlass, Dauer, wofür die Bilder gebraucht werden …"></textarea></div>
       <label class="zustimmung feld--ganz"><input type="checkbox" name="Datenschutz" value="zugestimmt" required>
         <span>Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="{{ '/datenschutz/' | relative_url }}">Datenschutzerklärung</a>. *</span></label>
       <p class="feld--ganz"><button class="knopf" type="submit">Anfrage senden</button></p>
       <p class="formular__status feld--ganz" role="status" aria-live="polite"></p>
     </form>
     <div class="danke" hidden tabindex="-1">
-      <h2 class="titel">Danke für deine Anfrage!</h2>
+      <p class="ueberzeile">Anfrage gesendet</p>
+      <h2>Danke für deine Anfrage!</h2>
       <p>Sie ist bei mir angekommen. Ich melde mich {{ s.antwortzeit }}.</p>
+      <p class="danke__links"><a href="{{ '/projekte/' | relative_url }}">Projekte ansehen →</a> <button type="button" data-neue-anfrage>Neue Anfrage</button></p>
     </div>
   </section>
-  <aside class="kontakt__direkt">
-    <dl>
-      {%- if s.email != "" %}<dt>E-Mail</dt><dd><a href="mailto:{{ s.email }}">{{ s.email }}</a></dd>{% endif %}
-      {%- if s.telefon != "" %}<dt>Telefon</dt><dd><a href="tel:{{ s.telefon | remove: ' ' }}">{{ s.telefon }}</a></dd>{% endif %}
-      {%- if s.instagram != "" %}<dt>Instagram</dt><dd><a href="https://instagram.com/{{ s.instagram }}">@{{ s.instagram }}</a></dd>{% endif %}
-      {%- if s.antwortzeit != "" %}<dt>Antwort</dt><dd>{{ s.antwortzeit }}</dd>{% endif %}
-    </dl>
-  </aside>
 </div>

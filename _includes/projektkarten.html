@@ -9,6 +9,7 @@
 <p class="folgt">Projekte in dieser Kategorie folgen.</p>
 {%- else %}
 {%- assign max = include.max | default: 1000 %}
+{%- if include.link %}{% assign ebene = "h3" %}{% else %}{% assign ebene = "h2" %}{% endif %}
 {%- assign ohne = include.jahr | default: "" | append: "" %}
 <ul class="karten{% if include.art %} karten--{{ include.art }}{% endif %}">
   {%- for p in include.items limit: max %}
@@ -21,7 +22,7 @@
         {%- if p.typ == "video" %}<span class="karte__etikett">Video</span>{% elsif p.typ == "beides" %}<span class="karte__etikett">Foto &amp; Video</span>{% endif %}
       </span>
       <p class="karte__info">{% if leistung %}{{ leistung.title }} · {% endif %}{% if p.ort and p.ort != "" %}{{ p.ort }} · {% endif %}{{ p.date | date: "%m/%Y" }}</p>
-      <h3 class="karte__titel">{% if ohne != "" %}{{ p.title | remove: ohne | strip }}{% else %}{{ p.title }}{% endif %}</h3>
+      <{{ ebene }} class="karte__titel">{% if ohne != "" %}{{ p.title | remove: ohne | strip }}{% else %}{{ p.title }}{% endif %}</{{ ebene }}>
       {%- if include.link %}
       <span class="karte__link">Projekt ansehen →</span>
       {%- endif %}
