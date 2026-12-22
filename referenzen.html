@@ -3,6 +3,35 @@ title: Referenzen
 permalink: /referenzen/
 bereich: kunden
 ---
+{%- assign r = site.data.referenzen -%}
 <p class="ueberzeile">Kunden</p>
 <h1 class="titel">Referenzen</h1>
-<ul class="kunden">{% for k in site.data.about.kunden %}<li>{{ k }}</li>{% endfor %}</ul>
+<p class="einleitung">{{ r.einleitung }}</p>
+<div data-umschalter>
+  <div class="reiter" role="tablist" aria-label="Firmen oder DJs">
+    <button type="button" role="tab" id="reiter-firmen" aria-controls="firmen" aria-selected="true">Firmen</button>
+    <button type="button" role="tab" id="reiter-djs" aria-controls="djs" aria-selected="false" tabindex="-1">DJs</button>
+  </div>
+  <div id="firmen" role="tabpanel" aria-labelledby="reiter-firmen">
+    {%- if r.firmen and r.firmen.size > 0 %}
+    <ul class="kunden">
+      {%- for f in r.firmen %}
+      <li>
+        {%- if f.logo and f.logo != "" %}
+        <img src="{% if f.logo contains '.svg' %}{{ f.logo | relative_url }}{% else %}{% include bild.html src=f.logo w=500 %}{% endif %}" alt="{{ f.name | escape }}" loading="lazy">
+        {%- else %}{{ f.name }}{% endif -%}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="folgt">Firmen folgen.</p>
+    {%- endif %}
+  </div>
+  <div id="djs" role="tabpanel" aria-labelledby="reiter-djs" hidden>
+    {%- if r.djs and r.djs.size > 0 %}
+    <ul class="kunden kunden--djs">{% for d in r.djs %}<li>{{ d }}</li>{% endfor %}</ul>
+    {%- else %}
+    <p class="folgt">DJs folgen.</p>
+    {%- endif %}
+  </div>
+</div>

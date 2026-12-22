@@ -1,18 +1,30 @@
-{%- comment -%} Projekte als Karten. Erwartet include.items (sortiert), optional include.max {%- endcomment -%}
+{%- comment -%}
+  Projekte als Karten. Erwartet include.items (sortiert). Optional:
+  include.max   höchstens so viele Karten
+  include.art   "gross" = zwei Spalten statt drei
+  include.link  true = mit Zeile „Projekt ansehen“
+  include.jahr  dieses Jahr im Titel weglassen (Jahresübersicht)
+{%- endcomment -%}
 {%- if include.items.size == 0 %}
-<p class="leer">Hier kommt bald etwas dazu.</p>
+<p class="folgt">Projekte in dieser Kategorie folgen.</p>
 {%- else %}
 {%- assign max = include.max | default: 1000 %}
-<ul class="karten">
+{%- assign ohne = include.jahr | default: "" | append: "" %}
+<ul class="karten{% if include.art %} karten--{{ include.art }}{% endif %}">
   {%- for p in include.items limit: max %}
   {%- capture slug %}{% include leistung-slug.html pfad=p.leistung %}{% endcapture -%}
   {%- assign leistung = site.leistungen | where: "slug", slug | first %}
   <li>
     <a class="karte" href="{{ p.url | relative_url }}">
-      <img src="{% include bild.html src=p.titelbild w=1000 %}" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+      <span class="karte__bild">
+        <img src="{% include bild.html src=p.titelbild w=1000 %}" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+        {%- if p.typ == "video" %}<span class="karte__etikett">Video</span>{% elsif p.typ == "beides" %}<span class="karte__etikett">Foto &amp; Video</span>{% endif %}
+      </span>
       <p class="karte__info">{% if leistung %}{{ leistung.title }} · {% endif %}{% if p.ort and p.ort != "" %}{{ p.ort }} · {% endif %}{{ p.date | date: "%m/%Y" }}</p>
-      <h3 class="karte__titel">{{ p.title }}</h3>
+      <h3 class="karte__titel">{% if ohne != "" %}{{ p.title | remove: ohne | strip }}{% else %}{{ p.title }}{% endif %}</h3>
+      {%- if include.link %}
       <span class="karte__link">Projekt ansehen →</span>
+      {%- endif %}
     </a>
   </li>
   {%- endfor %}

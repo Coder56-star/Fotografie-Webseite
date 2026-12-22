@@ -2,6 +2,8 @@
 layout: default
 bereich: leistungen
 ---
+{%- comment -%} Mit "nur_bilder: true" (Taufe) zeigt die Seite einzelne Bilder statt Projekten. {%- endcomment -%}
+{%- assign liste = site.leistungen | sort: "reihenfolge" -%}
 {%- assign alle = site.projekte | sort: "date" | reverse -%}
 {%- assign items = "" | split: "" -%}
 {%- for p in alle -%}
@@ -9,6 +11,28 @@ bereich: leistungen
   {%- if slug == page.slug -%}{%- assign items = items | push: p -%}{%- endif -%}
 {%- endfor -%}
 <p class="zurueck"><a href="{{ '/leistungen/' | relative_url }}">← Alle Leistungen</a></p>
-<p class="ueberzeile">{{ page.unterzeile }}</p>
+<nav class="reiter" aria-label="Leistung wählen">
+  {%- for l in liste %}
+  <a href="{{ l.url | relative_url }}"{% if l.url == page.url %} aria-current="page"{% endif %}>{{ l.title }}</a>
+  {%- endfor %}
+</nav>
+<p class="ueberzeile">{{ page.unterzeile }}{% if items.size > 0 and page.nur_bilder != true %} · {{ items.size }} {% if items.size == 1 %}Projekt{% else %}Projekte{% endif %}{% endif %}</p>
 <h1 class="titel">{{ page.title }}</h1>
+{%- if page.beschreibung and page.beschreibung != "" %}
+<p class="einleitung">{{ page.beschreibung }}</p>
+{%- endif %}
+{%- if page.nur_bilder %}
+{%- if page.bilder and page.bilder.size > 0 %}
+<div class="bilderraster" data-galerie>
+  {%- for bild in page.bilder %}
+  <a href="{% include bild.html src=bild w=2000 %}">
+    <img src="{% include bild.html src=bild w=800 %}" alt="{{ page.title | escape }}, Foto {{ forloop.index }}" loading="lazy" decoding="async">
+  </a>
+  {%- endfor %}
+</div>
+{%- else %}
+<p class="folgt">Bilder folgen.</p>
+{%- endif %}
+{%- else %}
 {% include projektkarten.html items=items %}
+{%- endif %}

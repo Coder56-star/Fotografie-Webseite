@@ -11,12 +11,14 @@ Gebaut mit Jekyll, gehostet bei Netlify (baut bei jedem Speichern automatisch ne
 | `_leistungen/*.md` | Leistungs-Kacheln; jede bekommt eine Seite mit den passenden Projekten |
 | `_data/settings.yml` | Name, Porträt, Kontakt, Instagram, Google-Titel |
 | `_data/startseite.yml` | Titelbild, Überschrift, Projektzahl und Kundenbewertungen der Startseite |
-| `_data/about.yml` | Text für „Über mich“, Kurz-Fakten, Kundenliste |
+| `_data/about.yml` | Text für „Über mich“ |
+| `_data/referenzen.yml` | Firmen (mit Logo) und DJs |
+| `_plugins/jahresseiten.rb` | erzeugt `/projekte/<jahr>/` für jedes Jahr mit Projekten |
 | `impressum.md`, `datenschutz.md` | Rechtstexte (Platzhalter, müssen ersetzt werden) |
 | `images/uploads/` | alle Fotos (aus dem Redaktionssystem) |
 | `.pages.yml` | Einstellungen für Pages CMS |
 
-Adressen: `/`, `/leistungen/`, `/leistungen/<name>/`, `/projekte/`, `/projekte/<name>/`, `/referenzen/`, `/ueber-mich/`, `/kontakt/`. Alte Adressen leitet `netlify.toml` weiter.
+Adressen: `/`, `/leistungen/`, `/leistungen/<name>/`, `/projekte/`, `/projekte/<jahr>/`, `/projekte/<name>/`, `/referenzen/`, `/ueber-mich/`, `/kontakt/`. Alte Adressen leitet `netlify.toml` weiter.
 
 ## Einrichten
 

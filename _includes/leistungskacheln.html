@@ -7,6 +7,7 @@
 <ul class="kacheln kacheln--{{ include.art }}">
   {%- for l in liste %}
   {%- assign bild = l.titelbild | default: "" -%}
+  {%- if bild == "" and l.bilder and l.bilder.size > 0 -%}{%- assign bild = l.bilder | first -%}{%- endif -%}
   {%- assign anzahl = 0 -%}
   {%- for p in projekte -%}
     {%- capture slug %}{% include leistung-slug.html pfad=p.leistung %}{% endcapture -%}

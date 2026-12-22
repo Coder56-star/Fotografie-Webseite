@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign eintrag = site.data.jahre | where: "jahr", page.jahr | first -%}
+{%- assign anzahl = eintrag.projekte.size -%}
+<p class="zurueck"><a href="{{ '/projekte/' | relative_url }}">← Alle Projekte</a></p>
+<nav class="reiter" aria-label="Jahr wählen">
+  {%- for j in site.data.jahre %}
+  <a href="{{ '/projekte/' | append: j.jahr | append: '/' | relative_url }}"{% if j.jahr == page.jahr %} aria-current="page"{% endif %}>{{ j.jahr }}</a>
+  {%- endfor %}
+</nav>
+<p class="ueberzeile">Archiv · {{ anzahl }} {% if anzahl == 1 %}Projekt{% else %}Projekte{% endif %}</p>
+<h1 class="titel">{{ page.title }}</h1>
+<p class="einleitung">Alle Projekte aus {{ page.jahr }}, das neueste zuerst. Ein Klick öffnet die Galerie.</p>
+{% include projektkarten.html items=eintrag.projekte jahr=page.jahr %}

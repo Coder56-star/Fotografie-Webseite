@@ -4,6 +4,36 @@ permalink: /projekte/
 bereich: projekte
 ---
 {%- assign projekte = site.projekte | sort: "date" | reverse -%}
-<p class="ueberzeile">Projekte</p>
-<h1 class="titel">Alle Projekte</h1>
-{% include projektkarten.html items=projekte %}
+<p class="ueberzeile">Projekte · {% include projektzahl.html teil="zahl" %} in {% include projektzahl.html teil="jahr" %}</p>
+<h1 class="titel">Aktuelle Projekte</h1>
+{% include projektkarten.html items=projekte max=4 art="gross" %}
+
+{%- if site.data.jahre.size > 0 %}
+<section class="archiv">
+  <p class="ueberzeile">Archiv</p>
+  <h2>Projekte nach Jahr</h2>
+  <p class="einleitung">Hier stehen die fünf letzten Projekte pro Jahr. Ein Klick auf „ansehen“ zeigt die ganze Übersicht.</p>
+  {%- for j in site.data.jahre %}
+  {%- assign jahr = j.jahr | append: "" %}
+  <section class="archiv__jahr">
+    <header>
+      <h3>{{ jahr }}</h3>
+      <a href="{{ '/projekte/' | append: jahr | append: '/' | relative_url }}">Alle {% if forloop.first and j.projekte.size > 5 %}{{ j.projekte.size }} {% endif %}Projekte aus {{ jahr }} ansehen →</a>
+    </header>
+    <ul>
+      {%- for p in j.projekte limit: 5 %}
+      {%- capture slug %}{% include leistung-slug.html pfad=p.leistung %}{% endcapture -%}
+      {%- assign leistung = site.leistungen | where: "slug", slug | first %}
+      <li><a class="zeile" href="{{ p.url | relative_url }}">
+        <span class="zeile__datum">{{ p.date | date: "%m/%Y" }}</span>
+        <span class="zeile__name">{{ p.title | remove: jahr | strip }}</span>
+        <span class="zeile__ort">{{ p.ort }}</span>
+        <span class="zeile__leistung">{{ leistung.title }}</span>
+        <span class="zeile__pfeil" aria-hidden="true">→</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</section>
+{%- endif %}

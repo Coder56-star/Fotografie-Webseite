@@ -95,6 +95,28 @@
     });
   }
 
+  /* ---------- Umschalter Firmen / DJs ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-umschalter]"), function (el) {
+    var reiter = Array.prototype.slice.call(el.querySelectorAll('[role="tab"]'));
+    var waehle = function (r) {
+      reiter.forEach(function (x) {
+        var an = x === r;
+        x.setAttribute("aria-selected", String(an));
+        x.tabIndex = an ? 0 : -1;
+        document.getElementById(x.getAttribute("aria-controls")).hidden = !an;
+      });
+    };
+    reiter.forEach(function (r, i) {
+      r.addEventListener("click", function () { waehle(r); });
+      r.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        var n = reiter[(i + (e.key === "ArrowRight" ? 1 : reiter.length - 1)) % reiter.length];
+        waehle(n);
+        n.focus();
+      });
+    });
+  });
+
   /* ---------- Video erst nach Klick laden (Datenschutz) ---------- */
   Array.prototype.forEach.call(document.querySelectorAll("[data-video]"), function (el) {
     var url = el.getAttribute("data-video");
