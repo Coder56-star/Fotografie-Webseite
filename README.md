@@ -1,6 +1,6 @@
 # Fotografen-Webseite
 
-Statische Portfolio-Seite nach dem Kundenkonzept (Dunkelblau/Off-White, Archivo).
+Statische Portfolio-Seite nach den Anforderungen vom 21.12.2026 (Dunkelblau/Off-White, Orange, Archivo).
 Gebaut mit Jekyll, gehostet bei Netlify (baut bei jedem Speichern automatisch neu). Keine Datenbank.
 
 ## Aufbau
@@ -10,12 +10,13 @@ Gebaut mit Jekyll, gehostet bei Netlify (baut bei jedem Speichern automatisch ne
 | `_projekte/*.md` | ein Projekt pro Datei (Titel, Datum, Typ foto/video, Kunde, Ort, Leistung, Beschreibung, Titelbild, Video-Link, Best-of) |
 | `_leistungen/*.md` | Leistungs-Kacheln; jede bekommt eine Seite mit den passenden Projekten |
 | `_data/settings.yml` | Name, Porträt, Kontakt, Instagram, Google-Titel |
-| `_data/about.yml` | Text für about me, Kurz-Fakten, Kundenliste |
+| `_data/startseite.yml` | Titelbild, Überschrift, Projektzahl und Kundenbewertungen der Startseite |
+| `_data/about.yml` | Text für „Über mich“, Kurz-Fakten, Kundenliste |
 | `impressum.md`, `datenschutz.md` | Rechtstexte (Platzhalter, müssen ersetzt werden) |
 | `images/uploads/` | alle Fotos (aus dem Redaktionssystem) |
 | `.pages.yml` | Einstellungen für Pages CMS |
 
-Adressen: `/` (work, foto), `/video/`, `/projekte/<name>/`, `/about/`, `/leistungen/`, `/leistungen/<name>/`, `/kontakt/`.
+Adressen: `/`, `/leistungen/`, `/leistungen/<name>/`, `/projekte/`, `/projekte/<name>/`, `/referenzen/`, `/ueber-mich/`, `/kontakt/`. Alte Adressen leitet `netlify.toml` weiter.
 
 ## Einrichten
 

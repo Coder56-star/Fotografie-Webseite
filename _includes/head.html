@@ -11,7 +11,7 @@
 <meta name="description" content="{{ beschreibung | escape }}">
 <meta property="og:title" content="{{ seitentitel | escape }}">
 <meta property="og:description" content="{{ beschreibung | escape }}">
-{%- assign ogbild = page.titelbild | default: s.portraet -%}
+{%- assign ogbild = page.titelbild | default: site.data.startseite.titelbild -%}
 {%- if ogbild %}<meta property="og:image" content="{{ ogbild | absolute_url }}">{% endif %}
 <meta name="theme-color" content="#172A39">
 {%- if site.url != "" %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% endif %}

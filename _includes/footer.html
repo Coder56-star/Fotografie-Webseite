@@ -1,12 +1,21 @@
 {%- assign s = site.data.settings -%}
-<footer class="fuss">
-  <a href="#top">↑ Back to Top</a>
-  <a href="{{ '/impressum/' | relative_url }}">Impressum</a>
-  <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a>
-  {%- if s.instagram != "" %}<a href="https://instagram.com/{{ s.instagram }}" rel="me">Instagram</a>{% endif %}
-  {%- if s.youtube != "" %}<a href="{{ s.youtube }}" rel="me">YouTube</a>{% endif %}
-  {%- if s.vimeo != "" %}<a href="{{ s.vimeo }}" rel="me">Vimeo</a>{% endif %}
-</footer>
-{%- if page.bereich != "kontakt" %}
-<a class="anfragen-knopf" href="{{ '/kontakt/' | relative_url }}">anfragen</a>
+{%- if page.bereich != "kontakt" and page.url != "/404.html" %}
+<aside class="abschluss">
+  <a class="knopf" href="{{ '/kontakt/' | relative_url }}{% if page.collection == 'leistungen' %}?leistung={{ page.slug }}{% endif %}">Jetzt anfragen →</a>
+  {%- if page.url == "/" and s.antwortzeit != "" %}<p>Antwort {{ s.antwortzeit }}</p>{% endif %}
+</aside>
 {%- endif %}
+<footer class="fuss">
+  <p>© {{ site.time | date: "%Y" }} {{ s.name }} · Foto &amp; Video · ganz Österreich</p>
+  <nav aria-label="Fußzeile">
+    <a href="{{ '/' | relative_url }}">Startseite</a>
+    <a href="{{ '/impressum/' | relative_url }}">Impressum</a>
+    <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a>
+    {%- if s.instagram != "" %}
+    <a href="https://instagram.com/{{ s.instagram }}" rel="me">Instagram</a>{% endif %}
+    {%- if s.youtube != "" %}
+    <a href="{{ s.youtube }}" rel="me">YouTube</a>{% endif %}
+    {%- if s.vimeo != "" %}
+    <a href="{{ s.vimeo }}" rel="me">Vimeo</a>{% endif %}
+  </nav>
+</footer>

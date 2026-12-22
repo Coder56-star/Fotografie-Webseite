@@ -1,0 +1,2 @@
+{%- comment -%} Kurzname der Leistung eines Projekts, z. B. "events". Aufruf: include.pfad = projekt.leistung {%- endcomment -%}
+{{- include.pfad | split: "/" | last | split: "." | first -}}

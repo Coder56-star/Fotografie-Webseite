@@ -4,7 +4,7 @@ date: 2026-08-22
 typ: foto
 kunde: "Lena & Tom"
 ort: Mühlviertel
-leistung: _leistungen/hochzeiten.md
+leistung: _leistungen/events.md
 beschreibung: "Eine Sommerhochzeit auf dem Land, vom Getting Ready bis zur letzten Runde auf der Tanzfläche."
 titelbild: /images/uploads/lena-tom-2026-titel.jpg
 video: ""

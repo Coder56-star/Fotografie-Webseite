@@ -1,7 +1,61 @@
 ---
-title: Foto
-bereich: work
+bereich: start
+randlos: true
 ---
-{%- assign items = site.projekte | where: "typ", "foto" | sort: "date" | reverse -%}
-{% include umschalter.html typ="foto" %}
-{% include projektliste.html items=items %}
+{%- assign st = site.data.startseite -%}
+{%- assign s = site.data.settings -%}
+{%- assign projekte = site.projekte | sort: "date" | reverse -%}
+<section class="held">
+  {%- if st.titelbild and st.titelbild != "" %}
+  <img class="held__bild" alt="" fetchpriority="high" sizes="100vw"
+    src="{% include bild.html src=st.titelbild w=1600 %}"
+    {%- if jekyll.environment == "production" %}
+    srcset="{% include bild.html src=st.titelbild w=900 %} 900w, {% include bild.html src=st.titelbild w=1600 %} 1600w, {% include bild.html src=st.titelbild w=2400 %} 2400w"{% endif %}>
+  {%- endif %}
+  <div class="held__text">
+    <p class="ueberzeile">{{ st.ueberzeile }}</p>
+    <h1>{{ st.ueberschrift }}</h1>
+    <p class="knoepfe">
+      <a class="knopf" href="{{ '/kontakt/' | relative_url }}">Anfrage schicken</a>
+      <a class="knopf knopf--kontur" href="{{ '/projekte/' | relative_url }}">Projekte ansehen</a>
+    </p>
+  </div>
+</section>
+
+<ul class="zahlen">
+  <li><strong>{% include projektzahl.html teil="zahl" %}</strong> <span>Projekte in {% include projektzahl.html teil="jahr" %}</span></li>
+  <li><strong>Ganz Österreich</strong> <span>einsetzbar</span></li>
+  <li><strong>Foto &amp; Video</strong> <span>aus einer Hand</span></li>
+</ul>
+
+<section class="abschnitt">
+  <p class="ueberzeile">Leistungen</p>
+  <h2>Meine Leistungen</h2>
+  {% include leistungskacheln.html art="start" %}
+</section>
+
+<section class="abschnitt">
+  <p class="ueberzeile">Projekte</p>
+  <div class="abschnitt__kopf">
+    <h2>Aktuelle Projekte</h2>
+    <a href="{{ '/projekte/' | relative_url }}">Alle Projekte →</a>
+  </div>
+  {% include projektkarten.html items=projekte max=4 %}
+</section>
+
+{%- if st.bewertungen and st.bewertungen.size > 0 %}
+<section class="abschnitt">
+  <p class="ueberzeile">Bewertungen</p>
+  <h2>Das sagen andere</h2>
+  <ul class="bewertungen">
+    {%- for b in st.bewertungen limit: 3 %}
+    {%- assign sterne = b.sterne | default: 5 | plus: 0 %}
+    <li class="bewertung">
+      <p class="bewertung__sterne" role="img" aria-label="{{ sterne }} von 5 Sternen">{% for i in (1..5) %}{% if i <= sterne %}★{% else %}☆{% endif %}{% endfor %}</p>
+      <blockquote>{{ b.text }}</blockquote>
+      <p class="bewertung__name"><strong>{{ b.name }}</strong>{% if b.anlass and b.anlass != "" %}<span>{{ b.anlass }}</span>{% endif %}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

@@ -1,0 +1,17 @@
+{%- comment -%}
+  Anzahl der Projekte für die Zahlenleiste. Von Hand gesetzt (Pages CMS → Startseite) oder automatisch
+  aus den Projekten des neuesten Jahres. include.teil: "zahl" oder "jahr"
+{%- endcomment -%}
+{%- assign st = site.data.startseite -%}
+{%- assign neuestes = site.projekte | sort: "date" | last -%}
+{%- assign jahr = neuestes.date | date: "%Y" -%}
+{%- assign zahl = 0 -%}
+{%- for p in site.projekte -%}
+  {%- assign j = p.date | date: "%Y" -%}
+  {%- if j == jahr -%}{%- assign zahl = zahl | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- if st.projektzahl and st.projektzahl != "" -%}
+  {%- assign zahl = st.projektzahl -%}
+  {%- assign jahr = st.projektzahl_jahr | default: jahr -%}
+{%- endif -%}
+{%- if include.teil == "jahr" -%}{{ jahr }}{%- else -%}{{ zahl }}{%- endif -%}

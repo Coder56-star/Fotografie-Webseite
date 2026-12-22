@@ -4,7 +4,7 @@ date: 2025-09-13
 typ: foto
 kunde: "Club Beispiel"
 ort: Linz
-leistung: _leistungen/events-festivals.md
+leistung: _leistungen/events.md
 beschreibung: "DJ-Sets über den Dächern der Stadt. Porträts der Artists und Stimmung am Dancefloor für das Booking und die Social-Media-Kanäle des Clubs."
 titelbild: /images/uploads/rooftop-session-2025-titel.jpg
 video: ""

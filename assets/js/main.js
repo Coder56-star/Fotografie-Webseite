@@ -3,7 +3,7 @@
   "use strict";
 
   /* ---------- Menü am Handy ---------- */
-  var knopf = document.querySelector(".nav__menu");
+  var knopf = document.querySelector(".menue-knopf");
   var menue = document.getElementById("menue");
   if (knopf && menue) {
     knopf.addEventListener("click", function () {
@@ -119,7 +119,7 @@
   /* ---------- Anfrage-Formular ---------- */
   var form = document.querySelector("[data-formular]");
   if (form) {
-    // ?leistung=events-festivals vorauswählen (von den Leistungs-Seiten)
+    // ?leistung=events vorauswählen (von den Leistungs-Seiten)
     var slug = new URLSearchParams(location.search).get("leistung");
     if (slug) {
       var opt = form.querySelector('option[data-slug="' + slug.replace(/[^\w-]/g, "") + '"]');
