@@ -11,7 +11,6 @@
       menue.hidden = !offen;
       knopf.setAttribute("aria-expanded", String(offen));
       knopf.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen");
-      knopf.textContent = offen ? "✕" : "☰";
     });
   }
 
