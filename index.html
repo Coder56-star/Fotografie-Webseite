@@ -6,12 +6,16 @@ verlauf: true
 {%- assign st = site.data.startseite -%}
 {%- assign s = site.data.settings -%}
 {%- assign projekte = site.projekte | sort: "date" | reverse -%}
-<section class="held">
+<section class="held held--start">
   {%- if st.titelbild and st.titelbild != "" %}
   <img class="held__bild" alt="" fetchpriority="high" sizes="100vw"
     src="{% include bild.html src=st.titelbild w=1600 %}"
     {%- if jekyll.environment == "production" %}
     srcset="{% include bild.html src=st.titelbild w=900 %} 900w, {% include bild.html src=st.titelbild w=1600 %} 1600w, {% include bild.html src=st.titelbild w=2400 %} 2400w"{% endif %}>
+  {%- endif %}
+  {%- if st.video and st.video != "" %}
+  <video class="held__bild held__video" data-src="{{ st.video | relative_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <button class="held__pause" type="button" hidden aria-label="Video anhalten"></button>
   {%- endif %}
   <div class="held__text">
     <p class="ueberzeile">{{ st.ueberzeile }}</p>

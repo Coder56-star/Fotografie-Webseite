@@ -1,0 +1,43 @@
+{%- comment -%}
+  Projekt als Geschichte: Bausteine in beliebiger Reihenfolge (Pages CMS → Projekt → Geschichte).
+  art: breit (ein Bild über die volle Breite), paar (Bilder nebeneinander),
+       bildtext (Bild und Text nebeneinander), text, zitat
+{%- endcomment -%}
+{%- assign seite = 0 -%}
+<div class="geschichte" data-galerie>
+  {%- for b in include.bausteine %}
+  {%- case b.art %}
+  {%- when "breit" %}
+  {%- for bild in b.bilder limit: 1 %}
+  <figure class="breit">
+    <a href="{% include bild.html src=bild w=2000 %}"><img src="{% include bild.html src=bild w=2400 %}" alt="{{ b.text | default: include.titel | escape }}" loading="lazy" decoding="async"></a>
+    {%- if b.text and b.text != "" %}<figcaption>{{ b.text }}</figcaption>{% endif %}
+  </figure>
+  {%- endfor %}
+  {%- when "paar" %}
+  <figure class="paar">
+    <div>
+      {%- for bild in b.bilder limit: 3 %}
+      <a href="{% include bild.html src=bild w=2000 %}"><img src="{% include bild.html src=bild w=1200 %}" alt="{{ b.text | default: include.titel | escape }}" loading="lazy" decoding="async"></a>
+      {%- endfor %}
+    </div>
+    {%- if b.text and b.text != "" %}<figcaption>{{ b.text }}</figcaption>{% endif %}
+  </figure>
+  {%- when "bildtext" %}
+  {%- assign seite = seite | plus: 1 %}{% assign rest = seite | modulo: 2 %}
+  <div class="bildtext{% if rest == 0 %} bildtext--rechts{% endif %}">
+    {%- for bild in b.bilder limit: 1 %}
+    <a href="{% include bild.html src=bild w=2000 %}"><img src="{% include bild.html src=bild w=1200 %}" alt="{{ include.titel | escape }}" loading="lazy" decoding="async"></a>
+    {%- endfor %}
+    <div class="bildtext__text">{{ b.text | markdownify }}</div>
+  </div>
+  {%- when "text" %}
+  <div class="erzaehlung">{{ b.text | markdownify }}</div>
+  {%- when "zitat" %}
+  <figure class="zitat">
+    <blockquote>{{ b.text }}</blockquote>
+    {%- if b.von and b.von != "" %}<figcaption>{{ b.von }}</figcaption>{% endif %}
+  </figure>
+  {%- endcase %}
+  {%- endfor %}
+</div>

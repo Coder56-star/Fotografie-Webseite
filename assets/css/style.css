@@ -141,6 +141,14 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin
   .zahlen span { display: block; margin-top: 4px; font-size: 0.8rem; line-height: 1.35; }
 }
 
+/* Startseite: höheres Titelbild, langsamer Zoom, optionaler Videoloop */
+.held--start { min-height: min(880px, 94vh); min-height: min(880px, 94svh); }
+.held__video { opacity: 0; transition: opacity 1s; }
+.held__video.ist-da { opacity: 1; }
+.held__pause { position: absolute; right: var(--luft); bottom: 24px; z-index: 2; width: 44px; height: 44px; border: 1px solid rgba(233, 228, 224, 0.5); border-radius: 50%; background: rgba(15, 33, 53, 0.5); color: var(--offwhite); font-size: 0.8rem; cursor: pointer; }
+.held__pause::before { content: ""; display: block; box-sizing: border-box; width: 12px; height: 14px; margin: auto; border: solid currentColor; border-width: 0 4px; }
+.held__pause.ist-angehalten::before { width: 0; height: 0; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; transform: translateX(2px); }
+
 /* Leistungskacheln */
 .kacheln { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
 .kachel {
@@ -291,6 +299,41 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin
 .blaettern a { text-decoration: none; }
 .blaettern a:last-child { text-align: right; }
 
+/* Projekt als Geschichte */
+.geschichte { display: grid; gap: clamp(56px, 9vw, 128px); padding: clamp(32px, 5vw, 64px) 0 clamp(24px, 4vw, 48px); }
+.geschichte figure { margin: 0; min-width: 0; }
+.geschichte a { display: block; cursor: zoom-in; overflow: hidden; }
+.geschichte figcaption { margin-top: 12px; color: var(--blaugrau); font-size: 0.92rem; }
+.breit img { width: 100%; height: min(86vh, 62vw); min-height: 300px; object-fit: cover; }
+.breit figcaption, .paar, .bildtext, .erzaehlung, .zitat { width: 100%; max-width: calc(var(--breite) + 2 * var(--luft)); margin-inline: auto !important; padding-inline: var(--luft); }
+.paar > div { display: flex; gap: clamp(8px, 1.6vw, 24px); }
+.paar a { flex: var(--r, 1.5) 1 0; border-radius: var(--rund); }
+.paar img { width: 100%; height: 100%; object-fit: cover; }
+.bildtext { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(32px, 6vw, 88px); align-items: center; }
+.bildtext a { border-radius: var(--rund); }
+.bildtext img { width: 100%; max-height: 82vh; object-fit: cover; }
+.bildtext__text { font-size: clamp(1.08rem, 1.5vw, 1.25rem); }
+.bildtext--rechts { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.bildtext--rechts a { order: 2; }
+@media (max-width: 760px) {
+  .bildtext, .bildtext--rechts { grid-template-columns: minmax(0, 1fr); }
+  .bildtext--rechts a { order: 0; }
+}
+.erzaehlung { font-size: clamp(1.25rem, 2.4vw, 1.8rem); font-weight: 500; line-height: 1.45; }
+.erzaehlung > * { max-width: 34em; margin: 0 0 0.8em; }
+.zitat blockquote { max-width: 22em; margin: 0; font-size: clamp(1.7rem, 4.4vw, 3.3rem); font-weight: 700; line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance; }
+.zitat blockquote::before { content: "„"; color: var(--orange); }
+.zitat blockquote::after { content: "“"; color: var(--orange); }
+.zitat figcaption { margin-top: 20px; }
+.alle-bilder { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.alle-bilder + .galerie { margin-top: 24px; }
+.naechstes { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(460px, 60vh); margin-top: 72px; padding: 40px max(var(--luft), calc((100% - var(--breite)) / 2)); overflow: hidden; text-decoration: none; }
+.naechstes img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.naechstes:hover img { transform: scale(1.03); }
+.naechstes::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(15, 33, 53, 0.35), rgba(15, 33, 53, 0.9)); }
+.naechstes span { position: relative; z-index: 2; }
+.naechstes__titel { font-size: clamp(1.9rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.1; }
+
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10, 18, 25, 0.97); color: var(--offwhite); }
 .lightbox::backdrop { background: rgba(10, 18, 25, 0.97); }
@@ -359,3 +402,28 @@ input::-webkit-date-and-time-value { min-height: 1.5em; margin: 0; text-align: l
 .fuss nav a { padding: 9px 0; }
 .fuss a { color: var(--offwhite); text-underline-offset: 3px; }
 .fuss a:hover { color: var(--orange); }
+
+/* ---------- Bewegung (entfällt, wenn im Gerät „Bewegung reduzieren“ eingestellt ist) ---------- */
+.held--projekt { view-transition-name: projektbild; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(projektbild) { animation-duration: .45s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  ::view-transition-old(projektbild), ::view-transition-new(projektbild) { height: 100%; object-fit: cover; overflow: clip; }
+
+  @media print { .wartet { opacity: 1 !important; } }
+  .wartet { opacity: 0; transform: translateY(28px); transition: opacity .7s ease-out, transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .wartet.ist-da { opacity: 1; transform: none; }
+
+  .held--start img.held__bild { animation: zoom 24s ease-in-out infinite alternate; }
+  .held--start .held__text > * { animation: auftauchen .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .held--start .held__text > :nth-child(2) { animation-delay: .1s; }
+  .held--start .held__text > :nth-child(3) { animation-delay: .2s; }
+  @keyframes zoom { to { transform: scale(1.08); } }
+  @keyframes auftauchen { from { opacity: 0; transform: translateY(24px); } }
+
+  /* Große Bilder ziehen sich beim Scrollen langsam auf */
+  @supports (animation-timeline: view()) {
+    .breit img { animation: aufziehen linear both; animation-timeline: view(); }
+    @keyframes aufziehen { from { transform: scale(1.14); } to { transform: scale(1); } }
+  }
+}

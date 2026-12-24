@@ -74,6 +74,35 @@ content:
         label: Video-Link
         type: string
         description: Nur bei Videoprojekten. Link von YouTube oder Vimeo einfügen.
+      - name: geschichte
+        label: Geschichte (für besondere Projekte)
+        type: object
+        list:
+          collapsible: true
+        description: Macht aus dem Projekt eine Geschichte mit großen Bildern. Bausteine in beliebiger Reihenfolge, per Ziehen sortieren. Leer lassen = normale Projektseite.
+        fields:
+          - name: art
+            label: Baustein
+            type: select
+            required: true
+            default: breit
+            options:
+              values:
+                - { value: breit, label: Ein Bild über die volle Breite }
+                - { value: paar, label: Zwei bis drei Bilder nebeneinander }
+                - { value: bildtext, label: Bild mit Text daneben }
+                - { value: text, label: Nur Text (groß) }
+                - { value: zitat, label: Zitat }
+          - name: bilder
+            label: Bilder
+            type: image
+            description: Bei „Nur Text“ und „Zitat“ leer lassen.
+            options:
+              multiple:
+                max: 3
+              extensions: [jpg, jpeg, png, webp]
+          - { name: text, label: Text, type: text, description: "Bei Bildern erscheint er als Bildunterschrift. Bei „Zitat“ ohne Anführungszeichen schreiben." }
+          - { name: von, label: Zitat von, type: string, description: "z. B. Name und Veranstalter. Nur echte Zitate mit Einverständnis." }
       - name: galerie
         label: Best-of (10 bis 15 Fotos)
         type: image
@@ -143,6 +172,7 @@ content:
     icon: home
     fields:
       - { name: titelbild, label: Großes Titelbild, type: image, required: true, description: "Querformat, mindestens 2.000 px breit." }
+      - { name: video, label: Videoloop (optional), type: file, description: "Kurzes MP4 (H.264) ohne Ton, 8 bis 15 Sekunden, höchstens 8 MB. Läuft statt des Titelbilds. Leer lassen = Titelbild.", options: { extensions: [mp4] } }
       - { name: ueberzeile, label: Kleine orange Zeile, type: string }
       - { name: ueberschrift, label: Überschrift, type: string, required: true }
       - { name: projektzahl, label: Projektzahl, type: string, description: "z. B. „40+“. Leer lassen = wird automatisch aus den Projekten auf der Webseite gezählt." }

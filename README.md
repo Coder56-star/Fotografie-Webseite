@@ -38,6 +38,10 @@ bundle install
 bundle exec jekyll serve
 ```
 
+## Projekte als Geschichte und Videoloop
+
+Hat ein Projekt im Feld `geschichte` Bausteine (`breit`, `paar`, `bildtext`, `text`, `zitat`), erscheint es als Geschichte (`_includes/geschichte.html`), sonst als normale Projektseite. In `_data/startseite.yml` kann bei `video` ein kurzes, stummes MP4 stehen, das über dem Titelbild läuft.
+
 ## Fotos
 
 Vor dem Hochladen auf ca. 2.000 px Breite verkleinern (300–500 KB). Originale bleiben auf der Festplatte.

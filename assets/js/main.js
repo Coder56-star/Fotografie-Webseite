@@ -15,9 +15,8 @@
   }
 
   /* ---------- Vollbild-Galerie ---------- */
-  var galerie = document.querySelector("[data-galerie]");
-  if (galerie) {
-    var links = Array.prototype.slice.call(galerie.querySelectorAll("a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("[data-galerie] a")).filter(function (a) { return a.querySelector("img"); });
+  if (links.length) {
     // Seitenverhältnis jedes Fotos für das Ziegel-Raster setzen
     links.forEach(function (a) {
       var img = a.querySelector("img");
@@ -91,6 +90,45 @@
     bild.addEventListener("click", function (e) {
       var r = bild.getBoundingClientRect();
       zeige(aktuell + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+    });
+  }
+
+  /* ---------- Bewegung: Inhalte beim Scrollen sanft einblenden ---------- */
+  var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!ruhig && "IntersectionObserver" in window) {
+    var beobachter = new IntersectionObserver(function (eintraege) {
+      var nr = 0;
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.style.transitionDelay = (nr++ * 80) + "ms";
+        e.target.classList.add("ist-da");
+        beobachter.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    var ziele = document.querySelectorAll(".abschnitt h2, .kacheln > li, .karten > li, .bewertung, .archiv__jahr, .kunden > li, .galerie__bild, .bilderraster a, .paar, .bildtext, .erzaehlung, .zitat, .breit figcaption");
+    Array.prototype.forEach.call(ziele, function (el) {
+      // Was beim Laden schon zu sehen ist, bleibt stehen
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("wartet");
+      beobachter.observe(el);
+    });
+  }
+
+  /* ---------- Startseite: stummer Videoloop über dem Titelbild ---------- */
+  var film = document.querySelector(".held__video");
+  var sparen = navigator.connection && navigator.connection.saveData;
+  if (film && !ruhig && !sparen) {
+    var pause = document.querySelector(".held__pause");
+    film.addEventListener("playing", function () { film.classList.add("ist-da"); pause.hidden = false; });
+    film.muted = true;
+    film.src = film.getAttribute("data-src");
+    var start = function () { var p = film.play(); if (p) p.catch(function () {}); };
+    start();
+    pause.addEventListener("click", function () {
+      var an = film.paused;
+      if (an) start(); else film.pause();
+      pause.classList.toggle("ist-angehalten", !an);
+      pause.setAttribute("aria-label", an ? "Video anhalten" : "Video abspielen");
     });
   }
 
