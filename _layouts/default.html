@@ -5,8 +5,8 @@
 </head>
 <body id="top">
 {% include header.html %}
-<main class="{% if page.randlos %}randlos{% else %}inhalt{% endif %}">
-{% if page.ext == ".md" and page.collection == nil %}<div class="text">{{ content }}</div>{% else %}{{ content }}{% endif %}
+<main class="{% if page.randlos %}randlos{% if page.verlauf %} randlos--verlauf{% endif %}{% else %}inhalt{% endif %}">
+{% if page.path contains ".md" and page.collection == nil %}<div class="text">{{ content }}</div>{% else %}{{ content }}{% endif %}
 </main>
 {% include footer.html %}
 </body>

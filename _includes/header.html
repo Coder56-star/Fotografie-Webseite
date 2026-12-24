@@ -8,7 +8,7 @@
     <a href="{{ '/kontakt/' | relative_url }}"{% if bereich == "kontakt" %} aria-current="page"{% endif %}>Kontakt</a>
     <a class="knopf" href="{{ '/kontakt/' | relative_url }}">Event anfragen</a>
 {%- endcapture -%}
-<header class="kopf{% if page.randlos %} kopf--ueber-bild{% endif %}">
+<header class="kopf{% if page.verlauf %} kopf--ueber-bild{% endif %}">
   <a class="marke" href="{{ '/' | relative_url }}">
     {%- if s.logo and s.logo != "" %}
     <img src="{{ s.logo | relative_url }}" alt="{{ s.name | escape }}, Foto &amp; Video, zur Startseite">
@@ -18,7 +18,7 @@
   </a>
   <nav class="nav" aria-label="Hauptmenü">{{ punkte }}
   </nav>
-  <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen">☰</button>
+  <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen"><span></span></button>
   <nav class="menue" id="menue" aria-label="Menü" hidden>{{ punkte }}
   </nav>
 </header>

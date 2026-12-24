@@ -43,6 +43,7 @@ content:
           values:
             - { value: foto, label: Foto }
             - { value: video, label: Video }
+            - { value: beides, label: Foto & Video }
       - name: kunde
         label: Kunde
         type: string
@@ -51,12 +52,15 @@ content:
         type: string
       - name: leistung
         label: Leistung
-        type: reference
+        type: select
         required: true
+        default: _leistungen/events.md
         options:
-          collection: leistungen
-          label: "{title}"
-          search: title
+          values:
+            - { value: _leistungen/events.md, label: Events }
+            - { value: _leistungen/sport.md, label: Sport }
+            - { value: _leistungen/firmenshootings.md, label: Firmenshootings }
+        description: Taufen werden nicht als Projekt angelegt. Bilder dafür unter „Leistungen“ → „Taufe“ hinzufügen.
       - name: beschreibung
         label: Beschreibung
         type: text
@@ -65,7 +69,7 @@ content:
         label: Titelbild
         type: image
         required: true
-        description: Querformat, ca. 2.000 px breit. Wird auf den Projektkarten gezeigt.
+        description: Querformat, ca. 2.000 px breit. Wird auf den Karten und groß oben auf der Projektseite gezeigt.
       - name: video
         label: Video-Link
         type: string
@@ -111,6 +115,18 @@ content:
         label: Unterzeile
         type: string
         description: z. B. „Festivals · Clubs · Stadtfeste“
+      - name: beschreibung
+        label: Beschreibung
+        type: text
+        description: Ein, zwei Sätze.
+      - name: bilder
+        label: Einzelbilder (nur für Taufe)
+        type: image
+        description: Nur Bilder ohne erkennbare Kinder, z. B. Kerze, Hände, Kirche. Reihenfolge per Ziehen. Bei den anderen Leistungen leer lassen, dort erscheinen die Projekte.
+        options:
+          multiple: true
+          extensions: [jpg, jpeg, png, webp]
+      - { name: nur_bilder, label: Einzelbilder statt Projekte, type: boolean, hidden: true }
       - name: titelbild
         label: Titelbild
         type: image
@@ -154,16 +170,30 @@ content:
       - name: text
         label: Text
         type: rich-text
-      - name: fakten
-        label: Kurz-Fakten
+      - name: start
+        label: Start der Fotografie (Jahr)
+        type: number
+
+  - name: referenzen
+    label: Referenzen (Kunden)
+    type: file
+    path: _data/referenzen.yml
+    icon: star
+    fields:
+      - { name: einleitung, label: Einleitung, type: string }
+      - name: firmen
+        label: Firmen
+        type: object
+        list: true
+        description: Nur mit Einverständnis. Reihenfolge per Ziehen.
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: logo, label: Logo, type: image, description: "PNG oder SVG mit transparentem Hintergrund, wird automatisch hell eingefärbt. Ohne Logo steht der Name da." }
+      - name: djs
+        label: DJs
         type: string
         list: true
-        description: z. B. „seit 2018“, „Foto & Video“
-      - name: kunden
-        label: Kunden
-        type: string
-        list: true
-        description: Nur echte Kunden, die genannt werden dürfen.
+        description: Nur die Namen. Reihenfolge per Ziehen.
 
   - name: settings
     label: Einstellungen

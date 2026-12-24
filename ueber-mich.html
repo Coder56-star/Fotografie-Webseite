@@ -2,6 +2,7 @@
 title: Über mich
 permalink: /ueber-mich/
 bereich: about
+beschreibung: Julian Luttenberger aus dem Bezirk Baden fotografiert und filmt nebenberuflich Events, Sport, Taufen und Firmen in ganz Österreich.
 ---
 {%- assign a = site.data.about -%}{%- assign s = site.data.settings -%}
 <section class="about">
@@ -10,8 +11,10 @@ bereich: about
     <p class="ueberzeile">Über mich</p>
     <h1 class="titel">{{ a.ueberschrift }}</h1>
     <div class="about__text">{{ a.text | markdownify }}</div>
-    {%- if a.fakten %}
-    <ul class="fakten">{% for f in a.fakten %}<li>{{ f }}</li>{% endfor %}</ul>
-    {%- endif %}
   </div>
 </section>
+<ul class="eckzahlen">
+  <li><strong>{{ a.start }}</strong> <span>Start der Fotografie</span></li>
+  <li><strong>{% include projektzahl.html teil="zahl" %}</strong> <span>Projekte in {% include projektzahl.html teil="jahr" %}</span></li>
+  <li><strong>Ganz Österreich</strong> <span>einsetzbar</span></li>
+</ul>

@@ -1,6 +1,7 @@
 ---
 bereich: start
 randlos: true
+verlauf: true
 ---
 {%- assign st = site.data.startseite -%}
 {%- assign s = site.data.settings -%}
@@ -40,7 +41,7 @@ randlos: true
     <h2>Aktuelle Projekte</h2>
     <a href="{{ '/projekte/' | relative_url }}">Alle Projekte →</a>
   </div>
-  {% include projektkarten.html items=projekte max=4 %}
+  {% include projektkarten.html items=projekte max=4 art="gross" link=true %}
 </section>
 
 {%- if st.bewertungen and st.bewertungen.size > 0 %}

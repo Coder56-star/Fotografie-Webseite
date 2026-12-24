@@ -11,7 +11,6 @@
       menue.hidden = !offen;
       knopf.setAttribute("aria-expanded", String(offen));
       knopf.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen");
-      knopf.textContent = offen ? "✕" : "☰";
     });
   }
 
@@ -95,6 +94,28 @@
     });
   }
 
+  /* ---------- Umschalter Firmen / DJs ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-umschalter]"), function (el) {
+    var reiter = Array.prototype.slice.call(el.querySelectorAll('[role="tab"]'));
+    var waehle = function (r) {
+      reiter.forEach(function (x) {
+        var an = x === r;
+        x.setAttribute("aria-selected", String(an));
+        x.tabIndex = an ? 0 : -1;
+        document.getElementById(x.getAttribute("aria-controls")).hidden = !an;
+      });
+    };
+    reiter.forEach(function (r, i) {
+      r.addEventListener("click", function () { waehle(r); });
+      r.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        var n = reiter[(i + (e.key === "ArrowRight" ? 1 : reiter.length - 1)) % reiter.length];
+        waehle(n);
+        n.focus();
+      });
+    });
+  });
+
   /* ---------- Video erst nach Klick laden (Datenschutz) ---------- */
   Array.prototype.forEach.call(document.querySelectorAll("[data-video]"), function (el) {
     var url = el.getAttribute("data-video");
@@ -122,9 +143,21 @@
     // ?leistung=events vorauswählen (von den Leistungs-Seiten)
     var slug = new URLSearchParams(location.search).get("leistung");
     if (slug) {
-      var opt = form.querySelector('option[data-slug="' + slug.replace(/[^\w-]/g, "") + '"]');
-      if (opt) opt.selected = true;
+      var vorwahl = form.querySelector('[data-slug="' + slug.replace(/[^\w-]/g, "") + '"]');
+      if (vorwahl) vorwahl.checked = true;
     }
+
+    // Mindestens eine Leistung ist Pflicht, "Sonstiges" blendet ein Textfeld ein
+    var leistungen = Array.prototype.slice.call(form.querySelectorAll('[name="Leistung"]'));
+    var sonstiges = form.querySelector("[data-sonstiges]");
+    var sonstigesFeld = form.querySelector("[data-sonstiges-feld]");
+    var pruefeLeistungen = function () {
+      var eine = leistungen.some(function (x) { return x.checked; });
+      leistungen[0].setCustomValidity(eine ? "" : "Bitte wähle mindestens eine Leistung aus.");
+      sonstigesFeld.hidden = !sonstiges.checked;
+    };
+    leistungen.forEach(function (x) { x.addEventListener("change", pruefeLeistungen); });
+    pruefeLeistungen();
 
     // Daten für die Benachrichtigungs-Mail aufbereiten: feste Reihenfolge,
     // leere Felder weglassen, Datum als TT.MM.JJJJ, aussagekräftiger Betreff
@@ -136,9 +169,8 @@
       var werte = {
         "Name": fd.get("Name"),
         "email": fd.get("email"),
-        "Telefon": fd.get("Telefon"),
-        "Firma": fd.get("Firma"),
-        "Leistung": fd.get("Leistung"),
+        "Leistung": fd.getAll("Leistung").join(", "),
+        "Sonstiges": sonstiges.checked ? fd.get("Sonstiges") : "",
         "Foto oder Video": fd.get("Foto oder Video"),
         "Wunschdatum": datum,
         "Ort": fd.get("Ort"),
@@ -160,6 +192,11 @@
 
     var status = form.querySelector(".formular__status");
     var danke = document.querySelector(".danke");
+    danke.querySelector("[data-neue-anfrage]").addEventListener("click", function () {
+      danke.hidden = true;
+      form.hidden = false;
+      form.querySelector("#f-name").focus();
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var senden = form.querySelector('button[type="submit"]');
@@ -173,6 +210,8 @@
         if (!r.ok) throw new Error(r.status);
         status.textContent = "";
         form.reset();
+        pruefeLeistungen();
+        senden.disabled = false;
         form.hidden = true;
         danke.hidden = false;
         danke.focus();
