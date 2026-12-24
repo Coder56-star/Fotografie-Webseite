@@ -22,6 +22,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -43,7 +44,7 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin
 .folgt { display: grid; place-items: center; min-height: 220px; margin: 0; padding: 24px; border-radius: var(--rund); background: var(--blau-hell); color: var(--blaugrau); }
 .mitte { text-align: center; }
 .zurueck { margin: 0 0 24px; font-size: 0.95rem; }
-.zurueck a { color: var(--blaugrau); text-decoration: none; }
+.zurueck a { display: inline-block; margin: -8px 0; padding: 8px 12px 8px 0; color: var(--blaugrau); text-decoration: none; }
 .zurueck a:hover { color: var(--offwhite); }
 
 /* Reiter: Leistungen, Jahre, Firmen/DJs */
@@ -77,7 +78,14 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin
 .nav a:not(.knopf) { text-decoration: none; padding: 8px 0; }
 .nav a:not(.knopf):hover, .nav a[aria-current], .menue a[aria-current] { color: var(--orange); }
 .nav .knopf { padding: 10px 20px; font-size: 0.95rem; }
-.menue-knopf { display: none; background: none; border: 0; color: var(--offwhite); font: 400 1.6rem/1 "Archivo", system-ui, sans-serif; width: 44px; height: 44px; margin-right: -10px; cursor: pointer; }
+.menue-knopf { display: none; position: relative; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: var(--offwhite); cursor: pointer; }
+/* Drei Striche bzw. ✕ gezeichnet statt als Schriftzeichen, damit sie auf jedem Handy gleich aussehen */
+.menue-knopf span, .menue-knopf::before, .menue-knopf::after { content: ""; position: absolute; left: 10px; top: 21px; width: 24px; height: 2px; border-radius: 1px; background: currentColor; transition: transform .2s; }
+.menue-knopf::before { transform: translateY(-7px); }
+.menue-knopf::after { transform: translateY(7px); }
+.menue-knopf[aria-expanded="true"] span { opacity: 0; }
+.menue-knopf[aria-expanded="true"]::before { transform: rotate(45deg); }
+.menue-knopf[aria-expanded="true"]::after { transform: rotate(-45deg); }
 .menue { display: none; }
 @media (max-width: 860px) {
   .nav { display: none; }
@@ -125,13 +133,21 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin
 .zahlen li { padding: 4px clamp(10px, 3vw, 36px); }
 .zahlen li + li { border-left: 1px solid var(--rand); }
 .zahlen strong { display: block; font-size: clamp(1.1rem, 2.6vw, 1.8rem); line-height: 1.2; }
-.zahlen span { white-space: nowrap; font-size: 0.85rem; color: #d4cec8; }
+.zahlen span { font-size: 0.85rem; color: #d4cec8; }
+@media (max-width: 560px) {
+  .zahlen { display: grid; grid-template-columns: repeat(3, 1fr); padding: 22px 6px; }
+  .zahlen li { padding: 2px 6px; }
+  .zahlen strong { display: grid; place-items: center; min-height: 2.4em; font-size: 1.05rem; }
+  .zahlen span { display: block; margin-top: 4px; font-size: 0.8rem; line-height: 1.35; }
+}
 
 /* Startseite: höheres Titelbild, langsamer Zoom, optionaler Videoloop */
 .held--start { min-height: min(880px, 94vh); min-height: min(880px, 94svh); }
 .held__video { opacity: 0; transition: opacity 1s; }
 .held__video.ist-da { opacity: 1; }
 .held__pause { position: absolute; right: var(--luft); bottom: 24px; z-index: 2; width: 44px; height: 44px; border: 1px solid rgba(233, 228, 224, 0.5); border-radius: 50%; background: rgba(15, 33, 53, 0.5); color: var(--offwhite); font-size: 0.8rem; cursor: pointer; }
+.held__pause::before { content: ""; display: block; box-sizing: border-box; width: 12px; height: 14px; margin: auto; border: solid currentColor; border-width: 0 4px; }
+.held__pause.ist-angehalten::before { width: 0; height: 0; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; transform: translateX(2px); }
 
 /* Leistungskacheln */
 .kacheln { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
@@ -251,7 +267,7 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin
 }
 .galerie__bild img { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; transition: opacity .3s; }
 .galerie__bild:hover img { opacity: 0.88; }
-@media (max-width: 640px) { .galerie { gap: 6px; margin-top: 32px; } .galerie__bild { --reihe: 110px; } }
+@media (max-width: 640px) { .galerie { gap: 6px; margin-top: 32px; } .galerie__bild { --reihe: 130px; } .galerie::after { display: none; } .galerie--wenig { flex-direction: column; } .galerie--wenig .galerie__bild { flex: none; } }
 
 .projektinfo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 32px 64px; }
 @media (max-width: 720px) { .projektinfo { grid-template-columns: 1fr; } }
@@ -273,7 +289,8 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   background: none; border: 0; color: var(--offwhite); font: 500 1rem "Archivo", sans-serif; cursor: pointer; padding: 16px;
 }
-.video__play { width: 72px; height: 72px; border-radius: 50%; background: var(--offwhite); color: var(--blau); display: grid; place-items: center; font-size: 1.4rem; padding-left: 4px; }
+.video__play { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--offwhite); }
+.video__play::before { content: ""; margin-left: 6px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent var(--blau); }
 .video__start small { color: var(--offwhite); opacity: .8; max-width: 36ch; font-weight: 400; }
 .video + .galerie { margin-top: 10px; }
 .video { margin-top: 48px; border-radius: var(--rund); overflow: hidden; }
@@ -335,7 +352,7 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin
 .kontakt__direkt { margin: 0; }
 .kontakt__direkt dt { margin-top: 18px; color: var(--blaugrau); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
 .kontakt__direkt dd { margin: 2px 0 0; overflow-wrap: anywhere; }
-.kontakt__direkt a { text-decoration: none; }
+.kontakt__direkt a { display: inline-block; margin: -7px 0; padding: 7px 0; text-decoration: none; }
 .kontakt__direkt a:hover { color: var(--orange); }
 .formular { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
 .feld { margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -352,7 +369,8 @@ input, select, textarea {
 textarea { resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
 input::placeholder, textarea::placeholder { color: var(--blaugrau); opacity: 1; }
-input[type="date"] { color-scheme: dark; -webkit-appearance: none; appearance: none; }
+input[type="date"] { min-width: 0; color-scheme: dark; -webkit-appearance: none; appearance: none; }
+input::-webkit-date-and-time-value { min-height: 1.5em; margin: 0; text-align: left; }
 .wahl { display: flex; flex-wrap: wrap; gap: 8px; }
 .wahl label { display: flex; align-items: center; gap: 9px; padding: 9px 16px; border: 1px solid #7d8f9d; border-radius: 999px; background: var(--blau-hell); font-size: 0.95rem; font-weight: 600; cursor: pointer; }
 .wahl label:hover { border-color: var(--offwhite); }
@@ -374,13 +392,14 @@ input[type="date"] { color-scheme: dark; -webkit-appearance: none; appearance: n
 
 /* Fließtext (Impressum, Datenschutz) */
 .text { max-width: 68ch; margin: 0 auto; }
-.text h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.15; }
+.text h1 { font-size: clamp(1.35rem, 6.6vw, 1.9rem); overflow-wrap: break-word; font-weight: 700; line-height: 1.15; }
 .text h2 { font-size: 1.05rem; margin-top: 2em; }
 
 /* ---------- Fuß ---------- */
 .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; max-width: calc(var(--breite) + 2 * var(--luft)); margin: 0 auto; padding: 32px var(--luft) 40px; border-top: 1px solid var(--rand); font-size: 0.88rem; color: var(--blaugrau); }
-.fuss p { margin: 0; }
-.fuss nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.fuss p { margin: 0; text-wrap: balance; }
+.fuss nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin: -9px 0; }
+.fuss nav a { padding: 9px 0; }
 .fuss a { color: var(--offwhite); text-underline-offset: 3px; }
 .fuss a:hover { color: var(--orange); }
 

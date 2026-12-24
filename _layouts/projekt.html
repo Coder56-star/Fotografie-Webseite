@@ -42,7 +42,7 @@ bereich: projekte
           <ul>
             {%- for l in links %}
             {%- if l.url contains "://" %}{% assign ziel = l.url | strip %}{% else %}{% assign ziel = l.url | strip | prepend: "https://" %}{% endif %}
-            <li><a href="{{ ziel | escape }}" target="_blank" rel="noopener">{{ l.titel | default: ziel }} <span aria-hidden="true">↗</span></a></li>
+            <li><a href="{{ ziel | escape }}" target="_blank" rel="noopener">{{ l.titel | default: ziel }} <span aria-hidden="true">↗&#xFE0E;</span></a></li>
             {%- endfor %}
           </ul>
         </div>
@@ -54,7 +54,7 @@ bereich: projekte
     <div class="video" data-video="{{ page.video | escape }}">
       <img src="{% include bild.html src=page.titelbild w=1600 %}" alt="" loading="lazy">
       <button type="button" class="video__start">
-        <span class="video__play" aria-hidden="true">▶</span>
+        <span class="video__play" aria-hidden="true"></span>
         <span>Video abspielen</span>
         <small>Beim Abspielen werden Daten an YouTube bzw. Vimeo übertragen.</small>
       </button>
@@ -69,7 +69,7 @@ bereich: projekte
 
     {%- if page.galerie and page.galerie.size > 0 %}
     {%- if page.geschichte and page.geschichte.size > 0 %}<h2 class="alle-bilder">Alle Bilder</h2>{% endif %}
-    <div class="galerie" data-galerie>
+    <div class="galerie{% if page.galerie.size < 4 %} galerie--wenig{% endif %}" data-galerie>
       {%- for bild in page.galerie %}
       <a href="{% include bild.html src=bild w=2000 %}" class="galerie__bild">
         <img src="{% include bild.html src=bild w=1000 %}" alt="{{ page.title | escape }}, Foto {{ forloop.index }}"{% if forloop.index > 3 %} loading="lazy"{% endif %}>

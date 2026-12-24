@@ -15,7 +15,7 @@ verlauf: true
   {%- endif %}
   {%- if st.video and st.video != "" %}
   <video class="held__bild held__video" data-src="{{ st.video | relative_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-  <button class="held__pause" type="button" hidden aria-label="Video anhalten">❚❚</button>
+  <button class="held__pause" type="button" hidden aria-label="Video anhalten"></button>
   {%- endif %}
   <div class="held__text">
     <p class="ueberzeile">{{ st.ueberzeile }}</p>

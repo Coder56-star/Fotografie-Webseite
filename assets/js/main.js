@@ -11,7 +11,6 @@
       menue.hidden = !offen;
       knopf.setAttribute("aria-expanded", String(offen));
       knopf.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen");
-      knopf.textContent = offen ? "✕" : "☰";
     });
   }
 
@@ -128,7 +127,7 @@
     pause.addEventListener("click", function () {
       var an = film.paused;
       if (an) start(); else film.pause();
-      pause.textContent = an ? "❚❚" : "▶";
+      pause.classList.toggle("ist-angehalten", !an);
       pause.setAttribute("aria-label", an ? "Video anhalten" : "Video abspielen");
     });
   }
