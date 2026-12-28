@@ -27,9 +27,14 @@ Adressen: `/`, `/leistungen/`, `/leistungen/<name>/`, `/projekte/`, `/projekte/<
 3. **Redaktion:** Auf app.pagescms.org mit GitHub anmelden, Repository öffnen. Der Fotograf bekommt als Mitarbeiter (Collaborator) Zugriff.
 4. **Domain:** In Netlify unter Domain management die eigene Domain hinzufügen, DNS beim Anbieter wie angezeigt setzen, danach in `_config.yml` `url` setzen.
 
-## Automatische Bestätigung an den Absender
+## Anfrage-Mail und automatische Bestätigung
 
-`netlify/functions/bestaetigung.mjs` schickt nach jeder Anfrage eine kurze E-Mail an den Absender. Sie bleibt inaktiv, bis in Netlify unter „Environment variables“ `MAIL_ADRESSE` und `MAIL_PASSWORT` gesetzt sind (bei Gmail ein App-Passwort, dafür muss die Bestätigung in zwei Schritten aktiv sein). Nach dem Eintragen einmal neu veröffentlichen. Zugangsdaten nie ins Repository schreiben.
+`netlify/functions/bestaetigung.mjs` verschickt nach jeder Anfrage zwei E-Mails:
+
+- an den Fotografen die Anfrage als übersichtliche Tabelle (leere Felder entfallen, Knopf zum Antworten)
+- an den Absender eine kurze Bestätigung
+
+Beides bleibt inaktiv, bis in Netlify unter „Environment variables“ `MAIL_ADRESSE` und `MAIL_PASSWORT` gesetzt sind (bei Gmail ein App-Passwort, dafür muss die Bestätigung in zwei Schritten aktiv sein). Die Anfragen gehen an `MAIL_ADRESSE`, oder an `MAIL_EMPFAENGER`, falls gesetzt. Nach dem Eintragen einmal neu veröffentlichen und eine Testanfrage schicken. Kommt die Tabelle an, unter Forms → Submission notifications die alte Benachrichtigung löschen, sonst kommt jede Anfrage doppelt. Zugangsdaten nie ins Repository schreiben.
 
 ## Lokal ansehen
 

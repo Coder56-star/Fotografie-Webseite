@@ -6,11 +6,18 @@
   var knopf = document.querySelector(".menue-knopf");
   var menue = document.getElementById("menue");
   if (knopf && menue) {
-    knopf.addEventListener("click", function () {
-      var offen = menue.hidden;
+    var schalteMenue = function (offen) {
       menue.hidden = !offen;
       knopf.setAttribute("aria-expanded", String(offen));
       knopf.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen");
+    };
+    knopf.addEventListener("click", function () { schalteMenue(menue.hidden); });
+    // Tippen daneben oder Escape schließt das Menü
+    document.addEventListener("pointerdown", function (e) {
+      if (!menue.hidden && !menue.contains(e.target) && !knopf.contains(e.target)) schalteMenue(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menue.hidden) { schalteMenue(false); knopf.focus(); }
     });
   }
 
@@ -198,7 +205,7 @@
     pruefeLeistungen();
 
     // Daten für die Benachrichtigungs-Mail aufbereiten: feste Reihenfolge,
-    // leere Felder weglassen, Datum als TT.MM.JJJJ, aussagekräftiger Betreff
+    // leere Felder mit Strich (Netlify zeigt sie sonst als Lücke), Datum als TT.MM.JJJJ, aussagekräftiger Betreff
     var anfrageDaten = function (f) {
       var fd = new FormData(f);
       var datum = fd.get("Wunschdatum") || "";
@@ -223,7 +230,7 @@
       if (fd.get("bot-field")) p.append("bot-field", fd.get("bot-field"));
       Object.keys(werte).forEach(function (k) {
         var v = (werte[k] || "").toString().trim();
-        if (v) p.append(k, v);
+        p.append(k, v || "–");
       });
       return p;
     };
