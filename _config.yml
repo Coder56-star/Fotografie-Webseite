@@ -2,6 +2,8 @@
 # (im Redaktionssystem unter "Einstellungen").
 lang: de
 permalink: pretty
+# Projekte mit einem Datum in der Zukunft trotzdem bauen, sonst führt ihre Karte ins Leere
+future: true
 
 # Gehostet bei Netlify: baseurl bleibt leer. Nach dem Verbinden der eigenen Domain url auf diese ändern.
 url: "https://fotografie-webseite.netlify.app"

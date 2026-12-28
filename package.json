@@ -1,7 +1,7 @@
 {
   "name": "fotografie-webseite",
   "private": true,
-  "description": "Nur für die Netlify-Funktion, die Anfragen automatisch bestätigt. Die Seite selbst baut Jekyll.",
+  "description": "Nur für die Netlify-Funktion, die Anfragen als E-Mail verschickt und bestätigt. Die Seite selbst baut Jekyll.",
   "dependencies": {
     "nodemailer": "^11.1.0"
   }
